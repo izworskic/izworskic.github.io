@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://izworskic.github.io/</loc><lastmod>2026-10-07</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://izworskic.github.io/about/</loc><lastmod>2026-05-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://izworskic.github.io/911/</loc><lastmod>2026-08-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://izworskic.github.io/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://izworskic.github.io/about/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg</image:loc></image:image><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://izworskic.github.io/911/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://izworskic.github.io/projects/</loc><lastmod>2026-10-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://izworskic.github.io/writing/</loc><lastmod>2026-05-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://izworskic.github.io/saginaw-bay/</loc><lastmod>2026-05-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://izworskic.github.io/saginaw-bay/</loc><lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg</image:loc></image:image><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

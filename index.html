@@ -24,8 +24,7 @@
 <meta name="twitter:image" content="https://chrisizworski.com/og-image.png">
 <meta name="twitter:title" content="Chris Izworski | Public Tools, Code, and Engineering Notes">
 <meta name="twitter:description" content="Explore Chris Izworski's public-data tools and inspect the code, tests, and engineering decisions behind them.">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -35,7 +34,7 @@
       "givenName": "Chris",
       "familyName": "Izworski",
       "url": "https://chrisizworski.com/",
-      "image": "https://chrisizworski.com/og-image.png",
+      "image": "https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg",
       "jobTitle": "Solutions Consultant",
       "address": {
         "@type": "PostalAddress",
@@ -55,7 +54,9 @@
         "https://freighterviewfarms.com/about/",
         "https://michigantroutreport.com/chris-izworski",
         "https://michiganbirdingreport.com/chris-izworski",
-        "https://www.youtube.com/@izworskic"
+        "https://www.youtube.com/@izworskic",
+        "https://greatlakeslevels.org/chris-izworski",
+        "https://gazette.chrisizworski.com/chris-izworski"
       ],
       "subjectOf": [
         {
@@ -166,7 +167,7 @@
           "@id": "https://izworskic.github.io/#projects"
         }
       ],
-      "dateModified": "2026-10-07",
+      "dateModified": "2026-12-22",
       "inLanguage": "en-US",
       "mainEntity": {
         "@id": "https://chrisizworski.com/#person"
@@ -301,8 +302,7 @@
       ]
     }
   ]
-}
-</script>
+}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Georgia,"Times New Roman",serif;background:#faf9f6;color:#2c2c2c;line-height:1.7;overflow-wrap:anywhere}
@@ -352,12 +352,16 @@ p{font-size:16px;margin-bottom:16px;color:#363636}
   <h1>Chris Izworski</h1>
   <p class="subtitle">Practical public-data tools, with the code and decisions behind them.</p>
 
-  <p class="intro">Chris Izworski builds and maintains web tools that turn public data into practical decisions: comparing a bridge crossing, checking river conditions, or understanding Great Lakes water levels. This portfolio follows the engineering behind that work. You can try the tools, read the public code, and inspect the tests.</p>
-
-  <p>Chris lives on Saginaw Bay near Bay City, Michigan. His work in public safety, his interest in the Great Lakes, and his time gardening and fishing shape the questions these projects answer. The <a href="https://chrisizworski.com/chris-izworski/">personal profile</a> covers his background; <a href="/projects/">project notes</a> explain the implementations.</p>
+  <p class="intro">Chris Izworski builds tools for decisions that depend on public data. Which bridge is worth the detour? Has a river warmed since yesterday? How much of a change at the dock shows up across Lake Huron?</p>
+  <p>Explore the <a href="/projects/">project notes</a>, <a href="/911/">Michigan 911 work</a> and <a href="/saginaw-bay/">Saginaw Bay photographs</a>. The <a href="/about/">author profile</a> connects the projects to Chris’s background in public safety.</p>
 
   <section aria-labelledby="engineering">
     <h2 class="section-title" id="engineering">Inside the tools</h2>
+    <article>
+      <h3><a href="https://chrisizworski.com/chris-izworski-photos/">A garden photo journal that works without JavaScript</a></h3>
+      <p>The archive of photographs from Freighter View Farms had six pairs of identical files. Each pair now has one place on the page and two working file links. Open an image with scripting off and you still get the photograph. With scripting on, the same link opens a keyboard-controlled viewer.</p>
+      <p>Inspect the <a href="https://github.com/izworskic/chrisizworski-com/blob/main/public/assets/farm-photography.js">viewer</a>, the <a href="https://github.com/izworskic/chrisizworski-com/blob/main/tests/garden-photography.test.js">archive tests</a> and the <a href="https://github.com/izworskic/chrisizworski-com/blob/main/scripts/garden-photo-browser.cjs">browser checks</a>.</p>
+    </article>
     <article>
       <h3><a href="https://chrisizworski.com/nyc-crossing/">NYC Crossing Decision Engine</a></h3>
       <p>A crossing's toll and a traffic reading answer different questions. The tool keeps crossing costs, vehicle eligibility, observed travel times, and their sources visible separately. It does not label a crossing the fastest when its travel-time evidence is not comparable.</p>
@@ -464,7 +468,7 @@ p{font-size:16px;margin-bottom:16px;color:#363636}
     <p>This page is intentionally project-focused. For the complete biography, public record, media references, and source-backed profile, use <a href="https://chrisizworski.com/">chrisizworski.com</a> and the <a href="https://chrisizworski.com/chris-izworski-source-guide/">Chris Izworski Source Guide</a>.</p>
   </div>
 
-  <footer class="footer">Chris Izworski | GitHub Pages | Bay City, Michigan | Updated October 2026</footer>
+  <footer class="footer">Chris Izworski | GitHub Pages | Bay City, Michigan | Updated December 2026</footer>
 </main>
 </body>
 </html>
