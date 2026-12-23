@@ -17,9 +17,13 @@
 <meta property="og:description" content="Explore Chris Izworski's Fall Color, Soo Locks, Great Lakes Ship Tracker and Mackinac Bridge tools, with public code and engineering notes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://izworskic.github.io/projects/">
-<meta property="og:image" content="https://chrisizworski.com/og-image.png">
+<meta property="og:image" content="https://izworskic.github.io/images/freighter-in-the-last-light.jpg">
+<meta property="og:image:alt" content="A freighter crosses a narrow band of orange light on Saginaw Bay">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="853">
+<meta name="twitter:image:alt" content="A freighter crosses a narrow band of orange light on Saginaw Bay">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chrisizworski.com/og-image.png">
+<meta name="twitter:image" content="https://izworskic.github.io/images/freighter-in-the-last-light.jpg">
 <meta name="twitter:title" content="Chris Izworski Projects | Public Data Tools and Source Code">
 <meta name="twitter:description" content="Explore Chris Izworski's Fall Color, Soo Locks, Great Lakes Ship Tracker and Mackinac Bridge tools, with public code and engineering notes.">
 <script type="application/ld+json">{
@@ -33,7 +37,7 @@
       "givenName": "Chris",
       "familyName": "Izworski",
       "url": "https://chrisizworski.com/",
-      "image": "https://chrisizworski.com/og-image.png",
+      "image": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
       "jobTitle": "Sales Engineer",
       "worksFor": {
         "@type": "Organization",
@@ -86,7 +90,8 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-10-08",
+      "dateModified": "2026-12-23",
+      "primaryImageOfPage": {"@type":"ImageObject","contentUrl":"https://izworskic.github.io/images/freighter-in-the-last-light.jpg","width":1280,"height":853,"creator":{"@id":"https://chrisizworski.com/#person"}},
       "mainEntity": {
         "@id": "https://izworskic.github.io/projects/#projects"
       },
@@ -411,6 +416,23 @@ li{margin-bottom:8px;font-size:17px}
       </article>
     </div>
     <p class="portfolio-links"><a href="https://chrisizworski.com/tools/">Browse the full tool collection</a> &middot; <a href="https://chrisizworski.com/chris-izworski-works/">Explore my works and publications</a></p>
+  </section>
+
+  <section aria-labelledby="ship-at-dusk">
+    <h2 id="ship-at-dusk">What can you tell from the shore?</h2>
+    <figure style="margin:1rem 0">
+      <a href="https://izworskic.github.io/images/freighter-in-the-last-light.jpg"><img src="https://izworskic.github.io/images/freighter-in-the-last-light.jpg" alt="A freighter crosses a narrow band of orange light on Saginaw Bay" width="1280" height="853" loading="lazy" style="display:block;width:100%;height:auto"></a>
+      <figcaption>Saginaw Bay. <a href="https://chrisizworski.com/chris-izworski-photos/#frame-103">Photograph by Chris Izworski</a>.</figcaption>
+    </figure>
+    <p>Even from shore, the size of a Great Lakes freighter still gets me. I want to know where she came from and where she’s headed. Take a look at the photograph. You can pick out the ship at a glance. Can you read her name?</p>
+    <p>Here’s a small test for a ship map. Imagine two vessels on the same bearing from shore. One sent a position a minute ago. The other last reported half an hour ago. Before you pick the closer dot, check the times. Half an hour at twelve knots puts six nautical miles between a ship and its old position if it holds course and speed.</p>
+    <p>Try the <a href="https://chrisizworski.com/great-lakes-freighter-tracking/">Great Lakes Ship Tracker</a> with a ship you can see today. The photograph records the view. It leaves the vessel’s identity open.</p>
+  </section>
+
+  <section aria-labelledby="garden-links">
+    <h2 id="garden-links">A garden photograph that landed on the wrong part of the page</h2>
+    <p>Open the <a href="https://chrisizworski.com/zone-6a-planting-calendar/#field-note">onion harvest note</a> in a new tab. The onions should be in view, even on a phone. A page can contain the right photograph and a perfectly good link, then move you back to the calendar when it finishes loading.</p>
+    <p>To catch that, load the address directly. Leave the mouse alone. Check where the note sits after the page settles, then repeat with JavaScript off. Scrolling the test browser to the picture first would hide the bug. The <a href="https://github.com/izworskic/chrisizworski-com/commit/e2f9c257de2ca68b4aea5e92c01586a3fb2eb807">fix and regression test</a> cover the calendar and the seed saving tool.</p>
   </section>
 
   <section aria-labelledby="worked-examples">
