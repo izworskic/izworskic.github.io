@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chris Izworski | Michigan 911 and Emergency Dispatch</title>
-<meta name="description" content="Chris Izworski works on 911 technology at Prepared. See his Michigan committee work and a Saginaw County example of routing non-emergency calls.">
+<meta name="description" content="Chris Izworski led 911 centers in Bay and Saginaw counties. Try a dispatcher handoff exercise and see his work on public safety technology at Prepared.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://izworskic.github.io/911/">
 <link rel="me" href="https://github.com/izworskic">
@@ -15,7 +15,7 @@
 <link rel="me" href="https://chrisizworski.substack.com/">
 <link rel="me" href="https://www.youtube.com/@izworskic">
 <meta property="og:title" content="Chris Izworski | Michigan 911 and Emergency Dispatch">
-<meta property="og:description" content="Chris Izworski works on 911 technology at Prepared. See his Michigan committee work and a Saginaw County example of routing non-emergency calls.">
+<meta property="og:description" content="Chris Izworski led 911 centers in Bay and Saginaw counties. Try a dispatcher handoff exercise and see his work on public safety technology at Prepared.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://izworskic.github.io/911/">
 <meta property="og:image" content="https://chrisizworski.com/assets/portraits/chris-izworski.webp">
@@ -128,7 +128,7 @@
       "@id": "https://izworskic.github.io/911/#webpage",
       "url": "https://izworskic.github.io/911/",
       "name": "Chris Izworski | Michigan 911 and Emergency Dispatch",
-      "description": "Chris Izworski works on 911 technology at Prepared. See his Michigan committee work and a Saginaw County example of routing non-emergency calls.",
+      "description": "Chris Izworski led 911 centers in Bay and Saginaw counties. Try a dispatcher handoff exercise and see his work on public safety technology at Prepared.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Chris Izworski on GitHub Pages",
@@ -140,9 +140,15 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "primaryImageOfPage": {"@type":"ImageObject","contentUrl":"https://chrisizworski.com/assets/portraits/chris-izworski.webp","width":1024,"height":1024},
+      "hasPart": {
+        "@type": "WebPageElement",
+        "@id": "https://izworskic.github.io/911/#dispatcher-handoff",
+        "name": "What changed before the transfer?"
+      },
       "citation": [
+        "https://www.baycountymi.gov/Docs/BoardComm/2013/02-12-13%20Results.pdf#page=27",
         "https://www.michigan.gov/msp/divisions/911committee/emerging-technology",
         "https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/",
         "https://www.michigan.gov/msp/divisions/911committee/911-technology-forum/agenda"
@@ -201,9 +207,20 @@ li{margin-bottom:8px;font-size:17px}
   .page{padding:30px 20px 60px}
   .nav-inner{gap:12px;font-size:13px}
 }
+.exercise{border-top:3px solid #1a5c3a;background:#f1f4ee;margin:28px 0;padding:20px clamp(16px,4vw,26px);scroll-margin-top:16px}
+.exercise h3{margin:0 0 6px;font-size:21px;line-height:1.3}
+.exercise .kicker{font:600 13px/1.5 system-ui,sans-serif;letter-spacing:.04em;color:#245139;margin:0 0 7px}
+.exercise dl{margin:0 0 16px}
+.exercise dt{font:600 15px/1.5 system-ui,sans-serif;color:#234e35;margin-top:12px}
+.exercise dd{margin:3px 0 0;font-size:17px}
+.exercise details{border-top:1px solid #c3d2c5;padding-top:4px}
+.exercise summary{padding:10px 0;cursor:pointer;font-weight:bold;color:#174a30}
+.exercise summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.exercise p:last-child{margin-bottom:0}
+@media print{.exercise{break-inside:avoid}.exercise details>p{display:block}}
 </style>
 <meta name="twitter:title" content="Chris Izworski | Michigan 911 and Emergency Dispatch">
-<meta name="twitter:description" content="Chris Izworski works on 911 technology at Prepared. See his Michigan committee work and a Saginaw County example of routing non-emergency calls.">
+<meta name="twitter:description" content="Chris Izworski led 911 centers in Bay and Saginaw counties. Try a dispatcher handoff exercise and see his work on public safety technology at Prepared.">
 </head>
 <body>
 <nav class="nav"><div class="nav-inner">
@@ -220,7 +237,7 @@ li{margin-bottom:8px;font-size:17px}
   <p class="eyebrow">911 work</p>
   <p class="breadcrumb"><a href="/">Home</a> &rsaquo; 911 Work</p>
   <h1>Chris Izworski and Michigan 911</h1>
-  <p class="subtitle">Public safety technology, Michigan dispatch centers and the handoff from software to a person.</p>
+  <p class="subtitle">What does a dispatcher know when an automated call reaches the console?</p>
 
   <figure style="margin:1rem 0">
     <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" style="display:block;width:min(100%,320px);height:auto">
@@ -232,16 +249,31 @@ li{margin-bottom:8px;font-size:17px}
   <p>A caller reports a sign down. Where is it? Is it blocking traffic? A demonstration for <a href="https://www.wnem.com/2024/08/23/ai-answer-non-emergency-calls-saginaw-co/">WNEM in August 2024</a> used a fallen sign to explain the work on Saginaw County’s non-emergency lines. Chris described how the system could pass a call to a dispatcher when the caller needed direct help.</p>
   <p>A year later, Chris joined <a href="https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/">APCO International’s discussion of the first year of automated call handling</a>. The webinar pairs Saginaw County with MACC 911. For a center considering the technology, a useful question to bring to the recording is what a dispatcher learns about the call at the moment of transfer.</p>
 
-  <aside class="note" aria-label="A transfer exercise">
-    <strong>Try the handoff from both seats.</strong> Start with a caller asking for a copy of a report. Halfway through, the caller says someone is back at the door. Pause the exercise at the transfer. Write down what the caller has already said. On a second sheet, write down what the dispatcher actually receives. The gap between the two lists is where to start a demonstration.
-    <p>This is a hypothetical training question. The APCO discussion above describes the centers’ actual experience.</p>
-  </aside>
+  <section class="exercise" id="dispatcher-handoff" aria-labelledby="handoff-title">
+    <p class="kicker">FICTIONAL EXERCISE · NON-EMERGENCY LINE</p>
+    <h3 id="handoff-title">What changed before the transfer?</h3>
+    <p>In a software demonstration, have one person play the caller and another sit at the dispatcher’s console. Pause when the call transfers.</p>
+    <dl>
+      <dt>What the caller said first</dt>
+      <dd>“I need a copy of the report I filed yesterday.”</dd>
+      <dt>What the caller added</dt>
+      <dd>“Hang on. That person’s back at my door right now.”</dd>
+      <dt>What the dispatcher sees in this example</dt>
+      <dd>“Records request. Caller wants a copy of yesterday’s report.”</dd>
+    </dl>
+    <p>Which words would the dispatcher miss by reading the summary alone?</p>
+    <details>
+      <summary>Compare the two accounts</summary>
+      <p>The summary gets the original request right. It leaves out “back at my door right now.” That changes what the dispatcher knows about the reason for the transfer.</p>
+      <p>Replay the demonstration. At the instant the dispatcher answers, can they hear or read the caller’s last sentence? Record exactly what appeared and when. The caller never gave a name or an address in this example. Both are still unknown.</p>
+    </details>
+  </section>
   <h2>Current work with 911 centers</h2>
   <p>Chris helps agencies plan how audio, video and incident information will fit their existing call handling equipment. His essay <a href="https://medium.com/%40izworski/the-911-centers-that-get-ai-right-have-one-thing-in-common-1edd5bd41c8e">The 911 Centers That Get AI Right Have One Thing in Common</a> looks at the decisions a center makes before a rollout.</p>
   <p>The <a href="https://www.michigan.gov/msp/divisions/911committee/911-technology-forum/agenda">2026 Michigan 911 Technology Forum agenda</a> listed Chris Izworski with Axon/Prepared for a session on AI, leadership and the cognitive demands of dispatch work.</p>
 
   <h2>Bay County 911 Director, 2013 to 2022</h2>
-  <p>Chris led Bay County Central Dispatch for nine years. The center serves Bay County's law enforcement, fire, and emergency medical agencies. During his tenure the center moved through call handling equipment upgrades, regional phone system collaboration with neighboring counties, and ongoing work on dispatcher recruitment and retention. In 2021 he carried concurrent responsibility as Finance Officer and Director of Information Systems for the center, a single year in which one person held three roles inside the operation.</p>
+  <p><a href="https://www.baycountymi.gov/Docs/BoardComm/2013/02-12-13%20Results.pdf#page=27">Bay County’s personnel report (PDF, page 27)</a> records Chris’s transfer from emergency management coordinator to 911 director on January 24, 2013. He led Bay County Central Dispatch for nine years. The center serves Bay County's law enforcement, fire, and emergency medical agencies. During his tenure the center moved through call handling equipment upgrades, regional phone system collaboration with neighboring counties, and ongoing work on dispatcher recruitment and retention. In 2021 he carried concurrent responsibility as Finance Officer and Director of Information Systems for the center, a single year in which one person held three roles inside the operation.</p>
 
   <p>The Bay County term ended in 2022 with the move to Saginaw County. The Michigan APCO chapter named Chris its Director of the Year in 2021, recognizing the Bay County work specifically. APCO International also nominated him as a national Emergency Communications Center nominee in 2022.</p>
 
@@ -258,7 +290,7 @@ li{margin-bottom:8px;font-size:17px}
     <li><a href="https://www.wnem.com/2024/08/23/ai-answer-non-emergency-calls-saginaw-co/">WNEM TV5: AI to answer non-emergency calls in Saginaw County</a></li>
     <li><a href="https://radio.wcmu.org/local-regional-news/2025-10-15/ai-chatbots-now-taking-non-emergency-calls-in-grand-traverse-county">WCMU Public Radio: Michigan 911 AI deployment coverage</a></li>
   </ul>
-  <div class="note">Read the <a href="/about/">career timeline</a> or explore <a href="/projects/">the code and tests behind Chris’s public data projects</a>.</div>
+  <div class="note">Read the <a href="/about/#career-timeline">career timeline</a> or explore <a href="/projects/">the code and tests behind Chris’s public data projects</a>.</div>
 
   <h2>Related pages</h2>
   <p>The <a href="/about/">about page</a> carries the full career timeline. Outdoor and civic work on Saginaw Bay is on the <a href="/saginaw-bay/">Saginaw Bay page</a>. Independent web tools are on the <a href="/projects/">projects page</a>. The owned-domain hub is <a href="https://chrisizworski.com/">chrisizworski.com</a>, with the dedicated 911 career page at <a href="https://chrisizworski.com/michigan-911-executive-director/">michigan-911-executive-director</a>.</p>

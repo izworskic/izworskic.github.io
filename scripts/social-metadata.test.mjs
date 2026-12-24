@@ -29,3 +29,29 @@ test('intentional noindex document is unchanged', () => {
   const html = page.replace(/<link[^>]+>/, '').replace('</head>', '<meta name="robots" content="noindex, follow"></head>');
   assert.equal(syncMetadata(html), html);
 });
+
+test('career record and fictional handoff link to distinct, visible sections', async () => {
+  const {readFileSync} = await import('node:fs');
+  const get = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const career = get('about/index.html');
+  const dispatch = get('911/index.html');
+  const sitemap = get('sitemap.xml');
+  assert.ok(career.includes('href="/911/#dispatcher-handoff"'));
+  assert.ok(dispatch.includes('href="/about/#career-timeline"'));
+  assert.equal(career.match(/id="career-timeline"/g)?.length, 1);
+  assert.equal(dispatch.match(/id="dispatcher-handoff"/g)?.length, 1);
+  const exercise = dispatch.split('<section class="exercise"')[1]?.split('</section>')[0];
+  assert.match(exercise, /FICTIONAL EXERCISE/);
+  assert.match(exercise, /<details>\s*<summary>[^<]+<\/summary>/);
+  assert.ok(dispatch.includes('src="https://chrisizworski.com/assets/portraits/chris-izworski.webp"'));
+  for (const [path, html] of [['about', career], ['911', dispatch]]) {
+    const address = 'https://izworskic.github.io/' + path + '/';
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(m => JSON.parse(m[1])['@graph']);
+    const page = nodes.find(n => n.url === address);
+    assert.equal(page.about['@id'], 'https://chrisizworski.com/#person');
+    assert.ok(sitemap.includes('<loc>' + address + '</loc><lastmod>' + page.dateModified + '</lastmod>'));
+    assert.ok(html.split('<body')[1].includes('02-12-13%20Results.pdf#page=27'));
+    assert.equal(syncMetadata(html), html);
+  }
+});
