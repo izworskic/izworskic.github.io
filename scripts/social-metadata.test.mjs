@@ -55,3 +55,30 @@ test('career record and fictional handoff link to distinct, visible sections', a
     assert.equal(syncMetadata(html), html);
   }
 });
+
+test('About presents both the portrait and the garden photograph with their own sources', async () => {
+  const { readFileSync } = await import('node:fs');
+  const get = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const html = get('about/index.html');
+  const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page = nodes.find(n => n['@type'] === 'ProfilePage');
+  const photo = page.primaryImageOfPage;
+  const garden = page.image.find(n => n['@type'] === 'ImageObject');
+  const entry = get('sitemap.xml').split('<loc>' + page.url + '</loc>')[1].split('</url>')[0];
+  assert.equal(nodes.find(n => n['@type'] === 'Person').image, photo.contentUrl);
+  assert.equal(page.image[0]['@id'], photo['@id']);
+  assert.notEqual(photo.contentUrl, garden.contentUrl);
+  assert.ok(html.includes('property="og:image" content="' + photo.contentUrl + '"'));
+  assert.ok(html.includes('name="twitter:image" content="' + photo.contentUrl + '"'));
+  const images = [...html.matchAll(/<img src="([^"]+)"[^>]*>/g)];
+  assert.equal(images.length, 2);
+  for (const [idx, image] of [photo, garden].entries()) {
+    const [tag, src] = images[idx];
+    assert.equal(new URL(src, page.url).href, image.contentUrl);
+    assert.ok(tag.includes('alt="' + image.caption + '"'));
+    assert.ok(tag.includes('width="' + image.width + '" height="' + image.height + '"'));
+    assert.ok(entry.includes('<image:loc>' + image.contentUrl + '</image:loc>'));
+  }
+  assert.ok(html.includes('href="/911/#saginaw-county"'));
+  assert.ok(get('911/index.html').includes('id="saginaw-county"'));
+});
