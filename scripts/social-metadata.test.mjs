@@ -99,3 +99,50 @@ test('the two local profiles publish the same complete UTC timestamps as the sit
     assert.ok(sitemap.includes('<loc>' + address + '</loc><lastmod>' + stamp + '</lastmod>'), path);
   }
 });
+
+test('home and writing show the credited originals used in previews and the sitemap', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const pics = new Set();
+  for (const path of ['index.html', 'writing/index.html']) {
+    const html = read(path);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const page = graph.find(node => node.primaryImageOfPage);
+    const pic = page.primaryImageOfPage;
+    const entry = read('sitemap.xml').split('<url>').find(e => e.includes('<loc>' + page.url + '</loc>')).split('</url>')[0];
+    assert.ok(entry.includes('<image:loc>' + pic.contentUrl + '</image:loc>'));
+    assert.ok(entry.includes('<lastmod>' + page.dateModified + '</lastmod>'));
+    assert.ok(html.includes('property="og:image" content="' + pic.contentUrl + '"'));
+    assert.ok(html.includes('name="twitter:image" content="' + pic.contentUrl + '"'));
+    assert.ok(html.includes('<img src="' + pic.contentUrl + '" width="' + pic.width + '" height="' + pic.height + '" alt="' + pic.caption + '"'));
+    assert.ok(html.includes('href="' + pic.url + '"'));
+    assert.equal(pic.about['@id'], 'https://chrisizworski.com/#person');
+    pics.add(pic.contentUrl);
+  }
+  assert.equal(pics.size, 2);
+});
+
+test('call exercise preserves 132 fictional calls in every distribution and links to the reading list', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { runInNewContext } = await import('node:vm');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const page = read('911/index.html');
+  assert.match(page, /<div data-nosnippet>\s*<div id="call-pattern" hidden>/);
+  assert.ok(page.includes('Fictional example') && page.includes('Imagine 132 calls.'));
+  assert.ok(page.includes('id="ten-minutes"') && page.includes('href="/writing/#dispatch"'));
+  assert.ok(read('writing/index.html').includes('id="dispatch"'));
+  for (const src of ['index.html','writing/index.html']) assert.ok(read(src).includes('href="/911/#ten-minutes"'));
+  const bars = Array.from(page.matchAll(/<span><\/span>/g), () => ({ dataset:{}, style:{setProperty(){}} }));
+  assert.equal(bars.length, 12);
+  let update;
+  const slider = { value:'2', setAttribute(){}, addEventListener:(_, fn) => {update = fn;} };
+  const demo = { querySelector: s => s === 'input' ? slider : {}, querySelectorAll: s => s === 'button' ? [] : bars };
+  runInNewContext(read('911/ten-minutes.js'), {document:{getElementById:() => demo}});
+  for (let i=0; i<=5; i++) {
+    slider.value = String(i);
+    update();
+    const counts = bars.map(bar => Number(bar.dataset.count));
+    assert.equal(counts.reduce((a,b) => a+b,0),132);
+    assert.equal(Math.max(...counts),11*(i+1));
+  }
+});

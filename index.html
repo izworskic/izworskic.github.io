@@ -20,9 +20,13 @@
 <meta property="og:description" content="Explore Chris Izworski's public-data tools and inspect the code, tests, and engineering decisions behind them.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://izworskic.github.io/">
-<meta property="og:image" content="https://chrisizworski.com/og-image.png">
+<meta property="og:image" content="https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:alt" content="Chris Izworski wearing a red backpack beside a wooded stream">
+<meta name="twitter:image:alt" content="Chris Izworski wearing a red backpack beside a wooded stream">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://chrisizworski.com/og-image.png">
+<meta name="twitter:image" content="https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp">
 <meta name="twitter:title" content="Chris Izworski | Public Tools, Code, and Engineering Notes">
 <meta name="twitter:description" content="Explore Chris Izworski's public-data tools and inspect the code, tests, and engineering decisions behind them.">
 <script type="application/ld+json">{
@@ -35,7 +39,7 @@
       "givenName": "Chris",
       "familyName": "Izworski",
       "url": "https://chrisizworski.com/",
-      "image": "https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg",
+      "image": "https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp",
       "jobTitle": "Solutions Consultant",
       "address": {
         "@type": "PostalAddress",
@@ -168,7 +172,7 @@
           "@id": "https://izworskic.github.io/#projects"
         }
       ],
-      "dateModified": "2026-12-22T11:02:40Z",
+      "dateModified": "2026-12-28T17:13:22Z",
       "inLanguage": "en-US",
       "mainEntity": {
         "@id": "https://chrisizworski.com/#person"
@@ -183,7 +187,19 @@
         {
           "@id": "https://izworskic.github.io/#projects"
         }
-      ]
+      ],
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://izworskic.github.io/#field-photo",
+        "contentUrl": "https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp",
+        "url": "https://chrisizworski.com/outdoor-photo-journal/#backpacking-by-water",
+        "caption": "Chris Izworski wearing a red backpack beside a wooded stream",
+        "width": 1200,
+        "height": 1600,
+        "about": {
+          "@id": "https://chrisizworski.com/#person"
+        }
+      }
     },
     {
       "@type": "WebSite",
@@ -337,6 +353,7 @@ p{font-size:16px;margin-bottom:16px;color:#363636}
   .grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/field-lead.css">
 </head>
 <body>
 <nav class="nav"><div class="nav-inner">
@@ -351,9 +368,20 @@ p{font-size:16px;margin-bottom:16px;color:#363636}
 <main class="page">
   <p class="eyebrow">Public tools and code</p>
   <h1>Chris Izworski</h1>
-  <p class="subtitle">Practical public-data tools, with the code and decisions behind them.</p>
+  <p class="subtitle">Michigan rivers, 911 calls and the numbers behind everyday decisions.</p>
 
-  <p class="intro">Chris Izworski builds tools for decisions that depend on public data. Which bridge is worth the detour? Has a river warmed since yesterday? How much of a change at the dock shows up across Lake Huron?</p>
+  <div class="field-lead">
+    <figure>
+      <a href="https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp"><img src="https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp" width="1200" height="1600" alt="Chris Izworski wearing a red backpack beside a wooded stream" fetchpriority="high"></a>
+      <figcaption>Chris Izworski · <a href="https://chrisizworski.com/outdoor-photo-journal/#backpacking-by-water">Outdoor journal</a></figcaption>
+    </figure>
+    <div>
+      <p>Is the river coming up? The answer can change between two bridges. In <a href="https://michigantroutreport.com/chris-izworski/">Michigan Trout Report</a>, Chris Izworski shows how to find the gauge for your stretch.</p>
+      <p>In a dispatch center, timing matters just as much as the total. Try moving calls into <a href="/911/#ten-minutes">the busiest ten minutes</a> of a two-hour example. Can you change the peak without changing the average?</p>
+      <p>Read <a href="/writing/">Chris’s essays and field notes</a> or follow a decision back to the code below.</p>
+    </div>
+  </div>
+
   <p>Explore the <a href="/projects/">project notes</a>, <a href="/911/">Michigan 911 work</a> and <a href="/saginaw-bay/">Saginaw Bay photographs</a>. The <a href="/about/">author profile</a> connects the projects to Chris’s background in public safety.</p>
 
   <section aria-labelledby="engineering">
