@@ -140,7 +140,7 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28T17:13:22Z",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "contentUrl": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
@@ -228,6 +228,8 @@ li{margin-bottom:8px;font-size:17px}
 </style>
 <meta name="twitter:title" content="Chris Izworski | Michigan 911 and Emergency Dispatch">
 <meta name="twitter:description" content="Chris Izworski led 911 centers in Bay and Saginaw counties. Try a dispatcher handoff exercise and see his work on public safety technology at Prepared.">
+<link rel="stylesheet" href="/911/ten-minutes.css">
+<script defer src="/911/ten-minutes.js"></script>
 </head>
 <body>
 <nav class="nav"><div class="nav-inner">
@@ -246,6 +248,10 @@ li{margin-bottom:8px;font-size:17px}
   <h1>Chris Izworski and Michigan 911</h1>
   <p class="subtitle">What does a dispatcher know when an automated call reaches the console?</p>
 
+  <div class="compare-links">
+    <a href="#dispatcher-handoff">Check a handoff</a>
+    <a href="#ten-minutes">Explore call timing</a>
+  </div>
   <figure style="margin:1rem 0">
     <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" style="display:block;width:min(100%,320px);height:auto">
     <figcaption><a href="https://chrisizworski.com/chris-izworski-prepared/">Chris Izworski at Prepared</a></figcaption>
@@ -288,6 +294,33 @@ li{margin-bottom:8px;font-size:17px}
   <p>Chris Izworski oversaw operations, staffing and technology planning. The <a href="https://www.saginawcountymi.gov/media/b3vkmhgm/compiled-2024-minutes.pdf#page=177">August 20, 2024 county board minutes (PDF, page 177)</a> identify him as executive director and record his submission of the authority’s budget for fiscal year 2025. Chris resigned in October 2025.</p>
   <p>How much of the center’s phone traffic came through its administrative lines? In the <a href="https://cms6.revize.com/revize/frankenmuth/document_center/government/2023%20City%20Council%20agenda_minutes/February%207%20Regular%20Meeting.pdf#page=130">2022 call report Chris prepared (PDF, page 130)</a>, the center counted 154,537 administrative calls and 128,787 calls to 911. That works out to about 55 administrative calls for every 100 calls received. The report predates the 2024 rollout. A caller on an administrative line can still need a dispatcher.</p>
   <p>Try the <a href="#dispatcher-handoff">handoff exercise</a> again with just the first sentence. What would the dispatcher lose if the summary stopped there?</p>
+
+  <section id="ten-minutes" aria-labelledby="ten-title">
+    <h3 id="ten-title">Can a two-hour average hide a rush of calls?</h3>
+    <p>During a storm on May 16, 2025, Saginaw County dispatchers handled more than 130 emergency calls in two hours. The county newsletter lists Chris Izworski as director. It doesn’t say how many calls came in during the busiest ten minutes.</p>
+    <p class="reference">Source · <cite>County of Saginaw Newsletter</cite>, June 2025, page 21, “Saginaw County 911: Steadfast in the Storm.”</p>
+    <div data-nosnippet>
+      <div id="call-pattern" hidden>
+        <strong>Fictional example · 132 calls in 2 hours</strong>
+        <span class="units">Calls per 10 minutes · average 11</span>
+        <div class="intervals" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="timestamps" aria-hidden="true"><span>Start</span><span>1 hour</span><span>2 hours</span></div>
+        <label for="shift">Move calls into the last ten minutes</label>
+        <input type="range" id="shift" min="0" max="5" step="1" value="2">
+        <div class="jump">
+          <button type="button" value="0">Even counts</button>
+          <button type="button" value="5">Late rush</button>
+        </div>
+        <output for="shift"></output>
+      </div>
+      <p>Imagine 132 calls. Spread them evenly and you get 11 per ten minutes. Now put six in each of the first eleven intervals and 66 in the last. Same total. The busiest interval has six times as many calls.</p>
+    </div>
+    <p>To tell what the dispatchers actually faced, you’d need the arrival times, how long calls lasted and how many overlapped. Several people can call about the same downed wire.</p>
+    <p><a href="https://chrisizworski.com/michigan-911-executive-director/#calls-by-month">Compare the county’s monthly figures</a> or read <a href="/writing/#dispatch">Chris’s articles on dispatch work</a>.</p>
+  </section>
 
   <h2>Michigan Communications Directors Association</h2>
   <p>Chris was president of the Michigan Communications Directors Association in 2020 and served as the association's treasurer from 2024 through October 2025. MCDA is the statewide professional organization for Michigan 911 directors. The association's work covers legislative engagement, statewide training, member support during emergencies, and the long-running conversation about how Michigan funds its 911 system.</p>
