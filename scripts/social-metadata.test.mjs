@@ -146,3 +146,38 @@ test('call exercise preserves 132 fictional calls in every distribution and link
     assert.equal(Math.max(...counts),11*(i+1));
   }
 });
+
+test('the site icon contains the advertised square images and resolves from every page', async () => {
+  const { readFileSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  const ico = readFileSync(new URL('favicon.ico', root));
+  assert.equal(ico.readUInt32LE(0), 0x00010000, 'expected an ICO directory');
+  const count = ico.readUInt16LE(4);
+  const sizes = [];
+  for (let i = 0; i < count; i++) {
+    const entry = 6 + 16 * i;
+    const width = ico[entry] || 256;
+    const height = ico[entry + 1] || 256;
+    const length = ico.readUInt32LE(entry + 8);
+    const start = ico.readUInt32LE(entry + 12);
+    assert.ok(start >= 6 + count * 16 && length > 24 && start + length <= ico.length);
+    assert.equal(width, height);
+    sizes.push(width + 'x' + height);
+  }
+  assert.ok(sizes.some(size => parseInt(size, 10) > 48));
+  const origin = 'https://izworskic.github.io/';
+  const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
+  const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.ok(pages.includes(origin));
+  assert.equal(new Set(pages).size, pages.length, 'Duplicate page in sitemap');
+  for (const address of pages) {
+    assert.ok(address.startsWith(origin) && address.endsWith('/'), address);
+    const file = address.slice(origin.length) + 'index.html';
+    const head = readFileSync(new URL(file, root), 'utf8').split('</head>')[0];
+    assert.ok(head.includes('<link rel="canonical" href="' + address + '"'), file);
+    const links = head.match(/<link\b[^>]*\brel="icon"[^>]*>/gi) ?? [];
+    assert.equal(links.length, 1, file);
+    assert.ok(links[0].includes('href="/favicon.ico"'), file);
+    assert.ok(links[0].includes('sizes="' + sizes.join(' ') + '"'), file);
+  }
+});
