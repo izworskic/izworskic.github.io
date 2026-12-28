@@ -82,3 +82,20 @@ test('About presents both the portrait and the garden photograph with their own 
   assert.ok(html.includes('href="/911/#saginaw-county"'));
   assert.ok(get('911/index.html').includes('id="saginaw-county"'));
 });
+
+test('the two local profiles publish the same complete UTC timestamps as the sitemap', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const sitemap = read('sitemap.xml');
+  for (const path of ['index.html', 'about/index.html']) {
+    const source = read(path);
+    const address = source.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const profile = graph.find(item => item['@type'] === 'ProfilePage' && item.url === address);
+    assert.ok(profile, path);
+    const stamp = profile.dateModified;
+    assert.match(stamp, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, path);
+    assert.equal(new Date(stamp).toISOString(), stamp.slice(0, -1) + '.000Z', path);
+    assert.ok(sitemap.includes('<loc>' + address + '</loc><lastmod>' + stamp + '</lastmod>'), path);
+  }
+});
