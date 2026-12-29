@@ -141,7 +141,7 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-29T17:05:55Z",
+      "dateModified": "2026-12-29T17:32:45Z",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "contentUrl": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
@@ -172,6 +172,13 @@
         "https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/",
         "https://www.michigan.gov/msp/divisions/911committee/911-technology-forum/agenda",
         "https://www.saginawcountymi.gov/media/b3vkmhgm/compiled-2024-minutes.pdf#page=177",
+        {
+          "@type": "Report",
+          "name": "County of Saginaw Quarterly Report, January 2024, 9-1-1",
+          "pagination": "5",
+          "publisher": { "@type": "GovernmentOrganization", "name": "County of Saginaw" }
+        },
+        "https://www.michigan.gov/msp/divisions/911committee/resident-guide/faqs/how-do-i-become-a-911-dispatcher",
         "https://cms6.revize.com/revize/frankenmuth/document_center/government/2023%20City%20Council%20agenda_minutes/February%207%20Regular%20Meeting.pdf#page=130"
       ]
     },
@@ -235,9 +242,14 @@ li{margin-bottom:8px;font-size:17px}
 .exercise dt{font:600 15px/1.5 system-ui,sans-serif;color:#234e35;margin-top:12px}
 .exercise dd{margin:3px 0 0;font-size:17px}
 .exercise details{border-top:1px solid #c3d2c5;padding-top:4px}
-.exercise summary{padding:10px 0;cursor:pointer;font-weight:bold;color:#174a30}
-.exercise summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.exercise summary,#dispatcher-training summary{padding:10px 0;cursor:pointer;font-weight:bold;color:#174a30}
+.exercise summary:focus-visible,#dispatcher-training summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .exercise p:last-child{margin-bottom:0}
+#dispatcher-training{scroll-margin-top:1rem}
+#dispatcher-training h3{font-size:clamp(1.42rem,4.5vw,1.8rem);line-height:1.16;margin:32px 0 12px}
+#dispatcher-training .training-source{font:normal .875rem/1.55 system-ui;color:#49534c}
+#dispatcher-training details{border-block:1px solid #c3d2c5;padding:2px 0}
+#dispatcher-training ul{margin-top:6px}
 @media print{.exercise{break-inside:avoid}.exercise details>p{display:block}}
 </style>
 <meta name="twitter:title" content="Chris Izworski | Michigan 911 and Emergency Dispatch">
@@ -354,6 +366,22 @@ li{margin-bottom:8px;font-size:17px}
     </div>
     <p>To tell what the dispatchers actually faced, you’d need the arrival times, how long calls lasted and how many overlapped. Several people can call about the same downed wire.</p>
     <p><a href="https://chrisizworski.com/michigan-911-executive-director/#calls-by-month">Compare the county’s monthly figures</a> or read <a href="/writing/#dispatch">Chris’s articles on dispatch work</a>.</p>
+  </section>
+
+  <section id="dispatcher-training" aria-labelledby="training-title">
+    <h3 id="training-title">Who trains a new dispatcher?</h3>
+    <p>Saginaw County reported four people in training while Chris Izworski was director. The center had developed a 40-hour introductory course for new dispatchers and started an apprenticeship with the Saginaw Career Complex.</p>
+    <p>Several employees also completed a weeklong course for communication training officers. The report doesn’t say how long a new hire worked alongside a trainer before taking calls independently.</p>
+    <p class="training-source">Source · <cite>County of Saginaw Quarterly Report</cite>, cover dated January 2024, PDF page 5. See “Continuing Education” and “Training” in the 9-1-1 section.</p>
+    <details>
+      <summary>Three questions to ask on a dispatch center tour</summary>
+      <ul>
+        <li>After the introductory course, who sits with a new hire at the console?</li>
+        <li>How does the trainer give feedback after a call?</li>
+        <li>What does a trainee have to demonstrate before working independently?</li>
+      </ul>
+      <p>For current entry requirements, <a href="https://www.michigan.gov/msp/divisions/911committee/resident-guide/faqs/how-do-i-become-a-911-dispatcher">Michigan’s dispatcher career guide</a> recommends asking the center where you want to work.</p>
+    </details>
   </section>
 
   <h2>What counts as a call?</h2>
