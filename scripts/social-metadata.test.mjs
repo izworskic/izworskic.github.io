@@ -181,3 +181,32 @@ test('the site icon contains the advertised square images and resolves from ever
     assert.ok(links[0].includes('sizes="' + sizes.join(' ') + '"'), file);
   }
 });
+
+test('the Saginaw Bay page keeps its shoreline preview and shows the named gardener in the harvest notes', async () => {
+  const {readFileSync} = await import('node:fs');
+  const get = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const html = get('saginaw-bay/index.html');
+  const address = 'https://izworskic.github.io/saginaw-bay/';
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page = graph.find(n => n.url === address);
+  const person = graph.find(n => n['@id'] === 'https://chrisizworski.com/#person');
+  const shore = page.primaryImageOfPage;
+  const harvest = page.image.find(n => n['@type'] === 'ImageObject');
+  assert.ok(page.image.some(n => n['@id'] === shore['@id']));
+  assert.equal(shore.contentUrl, 'https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg');
+  assert.ok(html.includes('property="og:image" content="' + shore.contentUrl + '"'));
+  assert.equal(person.image, harvest.contentUrl);
+  assert.equal(harvest.about['@id'], person['@id']);
+  assert.equal(harvest.creator['@id'], person['@id']);
+  assert.equal(harvest.url, 'https://chrisizworski.com/chris-izworski-photos/#frame-142');
+  const section = html.split('<h2 id="garden">')[1].split('<h2>')[0];
+  assert.ok(section.includes(harvest.caption) && section.includes('href="' + harvest.url + '"'));
+  assert.match(section, /alt="Chris Izworski holding [^"]+tomato[^"]*"/);
+  const entry = get('sitemap.xml').split('<loc>' + address + '</loc>')[1].split('</url>')[0];
+  assert.ok(Number.isFinite(Date.parse(page.dateModified)));
+  assert.ok(entry.includes('<lastmod>' + page.dateModified + '</lastmod>'));
+  for (const {contentUrl, width, height} of [shore,harvest]) {
+    assert.ok(html.includes('<a href="' + contentUrl + '"><img src="' + contentUrl + '" width="' + width + '" height="' + height + '"'));
+    assert.ok(entry.includes('<image:loc>' + contentUrl + '</image:loc>'));
+  }
+});
