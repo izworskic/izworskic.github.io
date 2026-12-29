@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" role="img" aria-labelledby="title desc">
+  <title id="title">How 100 fictional non-emergency calls ended</title>
+  <desc id="desc">Chris Izworski’s call review exercise. Of 100 calls, 40 reached a person. The other 60 included 40 confirmed completions, 12 early disconnects and 8 unknown outcomes. Bars use the same scale.</desc>
+  <rect width="1200" height="1050" fill="#f2f5ef"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#142f2a">
+    <text x="60" y="78" font-size="32" font-weight="700" letter-spacing="2" fill="#206047">NON-EMERGENCY LINES   /   FICTIONAL EXAMPLE</text>
+    <text x="56" y="171" font-size="70" font-weight="700">How 100 calls ended</text>
+    <path d="M60 217H1140" stroke="#9db3a8" stroke-width="3"/>
+    <g font-size="44" font-weight="700">
+      <text x="60" y="319">Reached a person</text>
+      <text x="60" y="464">Self-service</text>
+      <text x="60" y="609">Disconnected</text>
+      <text x="60" y="754">Outcome unknown</text>
+    </g>
+    <rect x="510" y="266" height="72" width="500" rx="5" fill="#356584"/>
+    <rect x="510" y="411" height="72" width="500" rx="5" fill="#00694f"/>
+    <rect x="510" y="556" height="72" width="150" rx="5" fill="#ab582d"/>
+    <rect x="510" y="701" height="72" width="100" rx="5" fill="#6a7078"/>
+    <g font-size="58" font-weight="700" text-anchor="end">
+      <text x="1138" y="322">40</text>
+      <text x="1138" y="467">40</text>
+      <text x="1138" y="612">12</text>
+      <text x="1138" y="757">8</text>
+    </g>
+    <rect y="845" width="1200" height="205" fill="#123e35"/>
+    <text x="60" y="929" font-size="45" fill="white" font-weight="700">40 handoffs. 40 confirmed completions.</text>
+    <text x="60" y="1001" font-size="36" fill="#cfede1">Chris Izworski  /  Michigan 911  /  Call review exercise</text>
+  </g>
+</svg>

@@ -258,3 +258,31 @@ test('The Michigan comparison matches all six state totals and retains every sou
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
   assert.equal(syncMetadata(html),html);
 });
+
+test('the 100-call example stays fictional, credited and consistent across the page, chart and sitemap', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const html = read('911/index.html');
+  const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page = nodes.find(n => n.url === 'https://izworskic.github.io/911/');
+  const figure = page.image;
+  assert.equal(figure.creator['@id'], page.author['@id']);
+  assert.equal(figure.url, page.url + '#call-review');
+  assert.equal(figure.creditText, 'Chris Izworski');
+  const section = html.split('id="call-review"')[1].split('</section>')[0];
+  assert.ok(section.includes('src="' + figure.contentUrl + '"'));
+  assert.ok(section.includes('fictional training counts'));
+  assert.ok(section.includes('44 completed, 42 transferred, 12 disconnected and 2 unknown'));
+  assert.ok(section.includes('https://github.com/izworskic/911-ai-resources'));
+  const chart = read(new URL(figure.contentUrl).pathname.slice(1));
+  assert.ok(chart.includes('width="' + figure.width + '" height="' + figure.height + '"'));
+  assert.ok(chart.includes(figure.caption));
+  const labels = [...chart.matchAll(/<text [^>]+>([0-9]+)<\/text>/g)].map(m => Number(m[1]));
+  assert.deepEqual(labels,[40,40,12,8]);
+  assert.deepEqual([...chart.matchAll(/height="72" width="(\d+)"/g)].map(m => Number(m[1])/12.5),labels);
+  assert.ok(read('sitemap.xml').split('<loc>'+page.url+'</loc>')[1].split('</url>')[0].includes('<image:loc>'+figure.contentUrl+'</image:loc>'));
+  for(const domain of ['www.apcointl.org','www.michigan.gov','www.wcmu.org']) {
+    assert.ok(page.citation.some(url => new URL(url).hostname === domain && html.includes('href="' + url + '"')));
+  }
+  assert.equal(syncMetadata(html),html);
+});

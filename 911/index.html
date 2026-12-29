@@ -79,7 +79,7 @@
         {
           "@type": "WebPage",
           "name": "Michigan State 911 Committee Emerging Technology Subcommittee roster",
-          "url": "https://www.michigan.gov/msp/divisions/911committee/emerging-technology",
+          "url": "https://www.michigan.gov/en/msp/divisions/911committee/emerging-technology",
           "publisher": {
             "@type": "GovernmentOrganization",
             "name": "Michigan State Police"
@@ -141,12 +141,23 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-29T15:06:54Z",
+      "dateModified": "2026-12-29T17:05:55Z",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "contentUrl": "https://chrisizworski.com/assets/portraits/chris-izworski.webp",
         "width": 1024,
         "height": 1024
+      },
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://izworskic.github.io/911/#outcomes-chart",
+        "contentUrl": "https://izworskic.github.io/911/chris-izworski-call-outcomes.svg",
+        "url": "https://izworskic.github.io/911/#call-review",
+        "width": 1200,
+        "height": 1050,
+        "caption": "How 100 fictional non-emergency calls ended",
+        "creator": { "@id": "https://chrisizworski.com/#person" },
+        "creditText": "Chris Izworski"
       },
       "hasPart": {
         "@type": "WebPageElement",
@@ -157,7 +168,7 @@
         "https://mac.macnlow.com/members/evr/reg_event.php?evid=35927701&orgcode=MACN",
         "https://www.wcmu.org/local-regional-news/2025-10-15/ai-chatbots-now-taking-non-emergency-calls-in-grand-traverse-county",
         "https://www.baycountymi.gov/Docs/BoardComm/2013/02-12-13%20Results.pdf#page=27",
-        "https://www.michigan.gov/msp/divisions/911committee/emerging-technology",
+        "https://www.michigan.gov/en/msp/divisions/911committee/emerging-technology",
         "https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/",
         "https://www.michigan.gov/msp/divisions/911committee/911-technology-forum/agenda",
         "https://www.saginawcountymi.gov/media/b3vkmhgm/compiled-2024-minutes.pdf#page=177",
@@ -260,11 +271,12 @@ li{margin-bottom:8px;font-size:17px}
     <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" alt="Chris Izworski in a gray suit on a tree-lined sidewalk" width="1024" height="1024" style="display:block;width:min(100%,320px);height:auto">
     <figcaption><a href="https://chrisizworski.com/chris-izworski-prepared/">Chris Izworski at Prepared</a></figcaption>
   </figure>
-  <p>Chris Izworski works as a Solutions Consultant at Prepared. The <a href="https://www.michigan.gov/msp/divisions/911committee/emerging-technology">Michigan State 911 Committee’s Emerging Technology Subcommittee</a> lists him with Axon911. He previously directed 911 operations in Bay County and Saginaw County.</p>
+  <p>Chris Izworski works as a Solutions Consultant at Prepared. The <a href="https://www.michigan.gov/en/msp/divisions/911committee/emerging-technology">Michigan State 911 Committee’s Emerging Technology Subcommittee</a> lists him with Axon911. He previously directed 911 operations in Bay County and Saginaw County.</p>
 
   <h2>What happens when a caller needs a dispatcher?</h2>
   <p>A caller reports a sign down. Where is it? Is it blocking traffic? A demonstration for <a href="https://www.wnem.com/2024/08/23/ai-answer-non-emergency-calls-saginaw-co/">WNEM in August 2024</a> used a fallen sign to explain the work on Saginaw County’s non-emergency lines. Chris described how the system could pass a call to a dispatcher when the caller needed direct help.</p>
-  <p>A year later, Chris joined <a href="https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/">APCO International’s discussion of the first year of automated call handling</a>. The webinar pairs Saginaw County with MACC 911. For a center considering the technology, a useful question to bring to the recording is what a dispatcher learns about the call at the moment of transfer.</p>
+  <p>On August 26, 2025, Chris Izworski joined <a href="https://www.apcointl.org/courses/lessons-learned-from-the-first-eccs-to-automate-non-emergency-calls-webinar-78131/">APCO International’s panel on the first year of automated non-emergency calls</a> as Saginaw County 911 director. In <a href="https://www.wcmu.org/local-regional-news/2025-10-15/ai-chatbots-now-taking-non-emergency-calls-in-grand-traverse-county">WCMU Public Media’s October 15 interview</a>, he described the dispatcher’s role in reviewing calls and deciding what action to take.</p>
+  <p>Try two separate checks. <a href="#dispatcher-handoff">Read what the dispatcher gets at transfer</a>, then <a href="#call-review">compare the handoff and completion counts</a>.</p>
 
   <section class="exercise" id="dispatcher-handoff" aria-labelledby="handoff-title">
     <p class="kicker">FICTIONAL EXERCISE · NON-EMERGENCY LINE</p>
@@ -285,6 +297,22 @@ li{margin-bottom:8px;font-size:17px}
       <p>Replay the demonstration. At the instant the dispatcher answers, can they hear or read the caller’s last sentence? Record exactly what appeared and when. The caller never gave a name or an address in this example. Both are still unknown.</p>
     </details>
   </section>
+  <section id="call-review" aria-labelledby="review-title">
+    <h2 id="review-title">How many callers got what they needed?</h2>
+    <p>Suppose an automated assistant answers 100 non-emergency calls. The first review confirms 40 handoffs to a dispatcher. Could the center say the assistant completed the other 60?</p>
+    <figure style="margin:1.25rem 0">
+      <a href="https://izworskic.github.io/911/chris-izworski-call-outcomes.svg"><img src="https://izworskic.github.io/911/chris-izworski-call-outcomes.svg" width="1200" height="1050" loading="lazy" style="display:block;width:100%;height:auto" alt="Of 100 fictional calls, 40 transferred, 40 finished without a handoff, 12 disconnected early and 8 had unknown outcomes."></a>
+      <figcaption style="margin-top:.6rem;font-size:1rem">Chart by Chris Izworski. These are fictional training counts, separate from Michigan’s published call totals.</figcaption>
+    </figure>
+    <p><strong>Only 40 self-service completions are confirmed.</strong> Twelve callers disconnected early. Eight calls had too little evidence to tell. The 40 callers who reached a person may have received exactly the help they needed.</p>
+    <p>Consider a request for office hours. Before scoring it, agree on a test. Did the caller hear the correct closing time for the right office on the day they asked about? A call ending after the greeting tells you very little.</p>
+    <details>
+      <summary style="cursor:pointer;color:#1a5c3a;padding:.75rem 0;font-weight:bold">A second review resolves six of the eight unknowns. What changes?</summary>
+      <p>Four callers got the correct answer and two reached a person. Move those six out of the unknown group. That leaves 44 completed, 42 transferred, 12 disconnected and 2 unknown. The total stays at 100 because these are the same callers.</p>
+    </details>
+    <p><a href="https://github.com/izworskic/911-ai-resources">Run the call review in Python</a> with aggregate counts. Keep caller details and recordings out of the exercise.</p>
+  </section>
+
   <h2>Current work with 911 centers</h2>
   <p>Chris helps agencies plan how audio, video and incident information will fit their existing call handling equipment. His essay <a href="https://medium.com/%40izworski/the-911-centers-that-get-ai-right-have-one-thing-in-common-1edd5bd41c8e">The 911 Centers That Get AI Right Have One Thing in Common</a> looks at the decisions a center makes before a rollout.</p>
   <p>The <a href="https://www.michigan.gov/msp/divisions/911committee/911-technology-forum/agenda">2026 Michigan 911 Technology Forum agenda</a> listed Chris Izworski with Axon/Prepared for a session on AI, leadership and the cognitive demands of dispatch work.</p>
