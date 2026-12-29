@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<title>Michigan 911 Call Volumes for 2025 | Chris Izworski</title>
+<link rel="canonical" href="https://izworskic.github.io/911/michigan-calls/">
+<meta name="description" content="Compare 2025 call counts for Bay, Saginaw and other Michigan dispatch centers. Check each source page and download all 141 reporting rows.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:image" content="https://izworskic.github.io/911/michigan-calls/michigan-911-call-mix.png">
+<meta property="og:image:alt" content="Administrative lines accounted for 58.9% of calls in the Bay row and 29.1% in the Saginaw row in 2025.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image:alt" content="Administrative lines accounted for 58.9% of calls in the Bay row and 29.1% in the Saginaw row in 2025.">
+<link rel="stylesheet" href="calls.css">
+<script defer src="compare.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://chrisizworski.com/#person",
+      "name": "Chris Izworski",
+      "url": "https://chrisizworski.com/chris-izworski/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://izworskic.github.io/911/michigan-calls/",
+      "name": "Michigan 911 call volumes",
+      "url": "https://izworskic.github.io/911/michigan-calls/",
+      "datePublished": "2026-12-29T03:27:22Z",
+      "dateModified": "2026-12-29T03:27:22Z",
+      "author": {
+        "@id": "https://chrisizworski.com/#person"
+      },
+      "image": "https://izworskic.github.io/911/michigan-calls/michigan-911-call-mix.png",
+      "mainEntity": {
+        "@id": "https://izworskic.github.io/911/michigan-calls/#data"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://izworskic.github.io/911/michigan-calls/#data",
+      "name": "Michigan 911 calls and texts by reporting row, 2025",
+      "description": "Transcription of the 141 detail rows from Appendix A of the Michigan State 911 Committee’s 2026 legislative report. Six categories cover wireline, wireless, voice over IP, both directions of text and administrative calls. Shared-service markers and missing counts are preserved.",
+      "creator": {
+        "@id": "https://chrisizworski.com/#person"
+      },
+      "isBasedOn": "https://www.michigan.gov/msp/-/media/Project/Websites/msp/911/About-SNC-Page/Annual-Reports/2026-Annual-Report-to-the-Michigan-Legislature.pdf#page=21",
+      "citation": "Michigan State 911 Committee, 2026 Annual Report to the Michigan Legislature, Appendix A, pp. 21–24.",
+      "temporalCoverage": "2025-01-01/2025-12-31",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Michigan, USA"
+      },
+      "variableMeasured": [
+        "Wireline",
+        "Wireless",
+        "Voice over IP",
+        "Texts to 911",
+        "Texts from 911",
+        "Administrative"
+      ],
+      "url": "https://izworskic.github.io/911/michigan-calls/#data",
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://izworskic.github.io/911/michigan-calls/michigan-911-2025.csv"
+      }
+    }
+  ]
+}
+</script>
+<meta property="og:title" content="Michigan 911 Call Volumes for 2025 | Chris Izworski">
+<meta property="og:description" content="Compare 2025 call counts for Bay, Saginaw and other Michigan dispatch centers. Check each source page and download all 141 reporting rows.">
+<meta property="og:url" content="https://izworskic.github.io/911/michigan-calls/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Michigan 911 Call Volumes for 2025 | Chris Izworski">
+<meta name="twitter:description" content="Compare 2025 call counts for Bay, Saginaw and other Michigan dispatch centers. Check each source page and download all 141 reporting rows.">
+<meta name="twitter:image" content="https://izworskic.github.io/911/michigan-calls/michigan-911-call-mix.png">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<strong>Chris Izworski</strong>
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/911/">911 Work</a>
+<a href="/projects/">Projects</a>
+<a href="/writing/">Writing</a>
+<a href="/saginaw-bay/">Saginaw Bay</a>
+</div></nav>
+<main>
+<header>
+<p class="tag">Michigan  ·  2025 reporting year</p>
+<h1>How often did the call come in on an administrative line?</h1>
+<p>In Bay County, about six calls in ten came in on administrative lines. In Saginaw County, it was three in ten. Both centers answer 911. Their phone traffic looks quite different.</p>
+<p class="byline">Data guide by <a href="/911/" rel="author">Chris Izworski</a>, former 911 director in Bay and Saginaw counties</p>
+</header>
+<section id="compare" aria-labelledby="title">
+<h2 id="title">Compare two Michigan 911 reports</h2>
+<p>Each bar represents 100% of the calls in one row. Text messages are counted separately.</p>
+<div class="picks" hidden data-js>
+<label>A · Area and center<select id="left"></select></label>
+<label>B · Area and center<select id="right"></select></label>
+</div>
+<noscript><p>Bay and Saginaw are shown below. Open the full table for the other 139 rows.</p></noscript>
+<div class="pair">
+<article id="row0"><p class="rowid">A / Bay · p. 21</p><h3>Bay County Central Dispatch</h3><div class="number">58.9%</div><p class="measure">of calls on administrative lines</p><div class="bar" aria-hidden="true"><span style="width:58.903766373001446%"></span></div><div class="values"><span><b class="count1">101,093</b>Administrative</span><span><b class="count2">70,531</b>911 voice</span></div><a class="ref" href="https://www.michigan.gov/msp/-/media/Project/Websites/msp/911/About-SNC-Page/Annual-Reports/2026-Annual-Report-to-the-Michigan-Legislature.pdf#page=21">Source page 21 ↗︎</a></article>
+<article id="row1"><p class="rowid">B / Saginaw · p. 23</p><h3>Saginaw County Central Dispatch</h3><div class="number">29.1%</div><p class="measure">of calls on administrative lines</p><div class="bar" aria-hidden="true"><span style="width:29.106323033110034%"></span></div><div class="values"><span><b class="count1">57,439</b>Administrative</span><span><b class="count2">139,903</b>911 voice</span></div><a class="ref" href="https://www.michigan.gov/msp/-/media/Project/Websites/msp/911/About-SNC-Page/Annual-Reports/2026-Annual-Report-to-the-Michigan-Legislature.pdf#page=23">Source page 23 ↗︎</a></article>
+</div>
+<p id="result" aria-live="polite" aria-atomic="true">The administrative share is 29.8 percentage points higher in A.</p>
+<div class="tools" hidden data-js>
+<button id="copy" type="button">Copy comparison link</button>
+<a id="permalink" href="#rows-009-099">Comparison link</a>
+<button id="print" type="button">Print this comparison</button>
+<button id="reset" type="button">Reset</button>
+</div>
+<p id="status" role="status"></p>
+</section>
+<section id="numbers" aria-labelledby="detail">
+<h2 id="detail">Check the six counts</h2>
+<table id="breakdown">
+<caption>Reported calls and texts in 2025</caption>
+<thead><tr><th scope="col">Category</th><th scope="col" id="label0">A · Bay</th><th scope="col" id="label1">B · Saginaw</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wireline</th><td>2,844</td><td>5,682</td></tr>
+<tr><th scope="row">Wireless</th><td>61,014</td><td>121,808</td></tr>
+<tr><th scope="row">Voice over IP</th><td>6,673</td><td>12,413</td></tr>
+<tr><th scope="row">Texts to 911</th><td>534</td><td>2,181</td></tr>
+<tr><th scope="row">Texts from 911</th><td>447</td><td>8,702</td></tr>
+<tr><th scope="row">Administrative</th><td>101,093</td><td>57,439</td></tr>
+</tbody></table>
+<p class="fine">Source · Michigan State 911 Committee, <a id="pdf" href="https://www.michigan.gov/msp/-/media/Project/Websites/msp/911/About-SNC-Page/Annual-Reports/2026-Annual-Report-to-the-Michigan-Legislature.pdf#page=21">2026 Annual Report to the Michigan Legislature, Appendix A, pages 21–24</a>. The cover identifies this as the 2026 report. The chair’s letter identifies 2025 as the reporting year. Several page headers still say August 2025.</p>
+<p class="fine">The three voice categories add up to 911 voice calls. Divide administrative calls by the sum of administrative and 911 voice calls. Round only the final figures. Incoming and outgoing texts stay separate.</p>
+</section>
+<section class="archive" id="data">
+<h2>All 141 reporting rows</h2>
+<p><a download href="michigan-911-2025.csv">Download the Michigan 911 data (CSV)</a> · Includes page numbers and coverage notes.</p>
+<details>
+<summary>Look up a center in the full table</summary>
+<p>Each line follows the state’s table order. The row numbers are local references. A dash or three dashes mean no value is shown. Stars refer to the regional notes on page 24. Zero is a reported count.</p>
+<label hidden data-js>Area or center name<input type="search" id="filter" placeholder="Try Midland or Livonia" aria-controls="directory"></label>
+<p id="found" role="status" hidden data-js>141 of 141 rows</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable table of calls and texts">
+<table id="directory"><thead><tr><th>Row</th><th>Page</th><th>Area</th><th>Answering point</th><th>Wireline</th><th>Wireless</th><th>VoIP</th><th>Text to</th><th>Text from</th><th>Admin.</th><th>Coverage</th></tr></thead><tbody>
+<tr><td>001</td><td>21</td><td>Alcona</td><th scope="row">Alcona County Central Dispatch</th><td>223</td><td>3810</td><td>289</td><td>49</td><td>135</td><td>24403</td><td>reported</td></tr>
+<tr><td>002</td><td>21</td><td>Alger</td><th scope="row">Alger County Sheriff Department</th><td>763</td><td>2363</td><td>124</td><td>82</td><td>191</td><td>30973</td><td>reported</td></tr>
+<tr><td>003</td><td>21</td><td>Allegan</td><th scope="row">Allegan County Central Dispatch</th><td>1453</td><td>34134</td><td>2471</td><td>642</td><td>706</td><td>63714</td><td>reported</td></tr>
+<tr><td>004</td><td>21</td><td>Alpena</td><th scope="row">Alpena County E911/Central Dispatch</th><td>585</td><td>8674</td><td>1569</td><td>137</td><td>297</td><td>33743</td><td>reported</td></tr>
+<tr><td>005</td><td>21</td><td>Antrim</td><th scope="row">Antrim County Central Dispatch</th><td>159</td><td>8912</td><td>806</td><td>53</td><td>847</td><td>15545</td><td>reported</td></tr>
+<tr><td>006</td><td>21</td><td>Arenac</td><th scope="row">Arenac County Central Dispatch</th><td>18468</td><td>7674</td><td>439</td><td>69</td><td>690</td><td>284</td><td>reported</td></tr>
+<tr><td>007</td><td>21</td><td>Baraga</td><th scope="row">Michigan State Police - Negaunee Regional Communications Center</th><td>415</td><td>2401</td><td>47</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>008</td><td>21</td><td>Barry</td><th scope="row">Barry County Central Dispatch</th><td>1724</td><td>14460</td><td>817</td><td>232</td><td>961</td><td>34568</td><td>reported</td></tr>
+<tr><td>009</td><td>21</td><td>Bay</td><th scope="row">Bay County Central Dispatch</th><td>2844</td><td>61014</td><td>6673</td><td>534</td><td>447</td><td>101093</td><td>reported</td></tr>
+<tr><td>010</td><td>21</td><td>Benzie</td><th scope="row">Benzie County Central Dispatch</th><td>244</td><td>6420</td><td>520</td><td>51</td><td>425</td><td>20010</td><td>reported</td></tr>
+<tr><td>011</td><td>21</td><td>Berrien</td><th scope="row">Berrien County Public Safety Communication Center</th><td>1868</td><td>65556</td><td>5596</td><td>401</td><td>5889</td><td>96660</td><td>reported</td></tr>
+<tr><td>012</td><td>21</td><td>Berrien</td><th scope="row">Niles Police Department</th><td>78</td><td>4715</td><td>695</td><td>148</td><td>122</td><td>30570</td><td>reported</td></tr>
+<tr><td>013</td><td>21</td><td>Branch</td><th scope="row">Branch County Central Dispatch</th><td>1328</td><td>18954</td><td>1209</td><td>51</td><td>69</td><td>34210</td><td>reported</td></tr>
+<tr><td>014</td><td>21</td><td>Calhoun</td><th scope="row">Calhoun County Consolidated Dispatch Authority</th><td>3479</td><td>80491</td><td>6526</td><td>1387</td><td>3061</td><td>89828</td><td>reported</td></tr>
+<tr><td>015</td><td>21</td><td>Cass</td><th scope="row">Cass County Sheriff's Office</th><td>1111</td><td>15288</td><td>1189</td><td>494</td><td>811</td><td>43441</td><td>reported</td></tr>
+<tr><td>016</td><td>21</td><td>Charlevoix</td><th scope="row">Charlevoix, Cheboygan and Emmet Central Dispatch</th><td>1886</td><td>52499</td><td>5575</td><td>432</td><td>2453</td><td>32224</td><td>reported</td></tr>
+<tr><td>017</td><td>21</td><td>Chippewa</td><th scope="row">Chippewa County Central Dispatch</th><td>999</td><td>15680</td><td>1970</td><td>76</td><td>1241</td><td>50430</td><td>regional</td></tr>
+<tr><td>018</td><td>21</td><td>Clare</td><th scope="row">Clare County Central Dispatch</th><td>336</td><td>12417</td><td>1064</td><td>158</td><td>760</td><td>21433</td><td>reported</td></tr>
+<tr><td>019</td><td>21</td><td>Clinton</td><th scope="row">Clinton County Central Dispatch</th><td>1354</td><td>24146</td><td>3058</td><td>78</td><td>1581</td><td>26628</td><td>reported</td></tr>
+<tr><td>020</td><td>21</td><td>Crawford</td><th scope="row">Michigan State Police - Gaylord Regional Communications Center</th><td>294</td><td>6015</td><td>379</td><td>***</td><td>***</td><td>***</td><td>regional</td></tr>
+<tr><td>021</td><td>21</td><td>Delta</td><th scope="row">Delta County Central Dispatch</th><td>271</td><td>9719</td><td>1843</td><td>159</td><td>701</td><td>27458</td><td>reported</td></tr>
+<tr><td>022</td><td>21</td><td>Dickinson</td><th scope="row">Dickinson County Central Dispatch</th><td>257</td><td>5934</td><td>1230</td><td>123</td><td>716</td><td>45100</td><td>reported</td></tr>
+<tr><td>023</td><td>21</td><td>Eaton</td><th scope="row">Eaton County Central Dispatch</th><td>2126</td><td>39176</td><td>4097</td><td>372</td><td>400</td><td>67116</td><td>reported</td></tr>
+<tr><td>024</td><td>21</td><td>Genesee</td><th scope="row">Fenton Police Department</th><td>265</td><td>5115</td><td>705</td><td>92</td><td>554</td><td>25071</td><td>reported</td></tr>
+<tr><td>025</td><td>21</td><td>Genesee</td><th scope="row">Genesee County 9-1-1 Authority</th><td>6743</td><td>302417</td><td>26791</td><td>6555</td><td>1822</td><td>82722</td><td>reported</td></tr>
+<tr><td>026</td><td>21</td><td>Gladwin</td><th scope="row">Gladwin County Central Dispatch</th><td>491</td><td>6989</td><td>880</td><td>---</td><td>---</td><td>51264</td><td>incomplete</td></tr>
+<tr><td>027</td><td>21</td><td>Gogebic</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>400</td><td>4348</td><td>780</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>028</td><td>21</td><td>Grand Traverse</td><th scope="row">Grand Traverse Central Dispatch</th><td>1069</td><td>40809</td><td>4988</td><td>363</td><td>2741</td><td>58726</td><td>reported</td></tr>
+<tr><td>029</td><td>21</td><td>Gratiot</td><th scope="row">Gratiot County Central Dispatch</th><td>243</td><td>13673</td><td>964</td><td>107</td><td>155</td><td>37976</td><td>reported</td></tr>
+<tr><td>030</td><td>21</td><td>Hillsdale</td><th scope="row">Hillsdale County Central Dispatch</th><td>15434</td><td>19172</td><td>3923</td><td>157</td><td>839</td><td>26222</td><td>reported</td></tr>
+<tr><td>031</td><td>21</td><td>Houghton</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>1076</td><td>8032</td><td>1120</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>032</td><td>21</td><td>Huron</td><th scope="row">Huron County Central Dispatch</th><td>511</td><td>9660</td><td>587</td><td>250</td><td>1</td><td>50052</td><td>reported</td></tr>
+<tr><td>033</td><td>21</td><td>Ingham</td><th scope="row">Ingham County 911 Central Dispatch</th><td>3725</td><td>158579</td><td>18783</td><td>1616</td><td>12590</td><td>206781</td><td>reported</td></tr>
+<tr><td>034</td><td>21</td><td>Ionia</td><th scope="row">Ionia County Central Dispatch</th><td>405</td><td>20408</td><td>3842</td><td>55</td><td>107</td><td>56544</td><td>reported</td></tr>
+<tr><td>035</td><td>21</td><td>Iosco</td><th scope="row">Iosco County Central Dispatch</th><td>273</td><td>8370</td><td>1474</td><td>224</td><td>136</td><td>25743</td><td>reported</td></tr>
+<tr><td>036</td><td>21</td><td>Iron</td><th scope="row">Iron County Central Dispatch</th><td>428</td><td>4202</td><td>362</td><td>233</td><td>394</td><td>16211</td><td>reported</td></tr>
+<tr><td>037</td><td>21</td><td>Isabella</td><th scope="row">Central Michigan University</th><td>1252</td><td>0</td><td>0</td><td>0</td><td>0</td><td>13530</td><td>reported</td></tr>
+<tr><td>038</td><td>21</td><td>Isabella</td><th scope="row">Isabella County Central Dispatch</th><td>895</td><td>21333</td><td>1321</td><td>62</td><td>162</td><td>41380</td><td>reported</td></tr>
+<tr><td>039</td><td>21</td><td>Jackson</td><th scope="row">Jackson County Central Dispatch</th><td>3249</td><td>102309</td><td>9514</td><td>1559</td><td>256</td><td>72453</td><td>reported</td></tr>
+<tr><td>040</td><td>21</td><td>Kalamazoo</td><th scope="row">Kalamazoo County Consolidated Dispatch Authority</th><td>1780</td><td>144631</td><td>16371</td><td>1929</td><td>4234</td><td>301039</td><td>reported</td></tr>
+<tr><td>041</td><td>21</td><td>Kalkaska</td><th scope="row">Kalkaska County Central Dispatch</th><td>325</td><td>8469</td><td>728</td><td>52</td><td>54</td><td>18262</td><td>reported</td></tr>
+<tr><td>042</td><td>22</td><td>Kent</td><th scope="row">Grand Rapids Emergency Communications Center</th><td>2896</td><td>105324</td><td>7607</td><td>431</td><td>8063</td><td>123499</td><td>reported</td></tr>
+<tr><td>043</td><td>22</td><td>Kent</td><th scope="row">Kent County Sheriff Dept.</th><td>3984</td><td>149837</td><td>12985</td><td>1914</td><td>3679</td><td>207624</td><td>reported</td></tr>
+<tr><td>044</td><td>22</td><td>Keweenaw</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>109</td><td>783</td><td>71</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>045</td><td>22</td><td>Lake</td><th scope="row">Lake County Central Dispatch</th><td>342</td><td>5367</td><td>213</td><td>50</td><td>196</td><td>18916</td><td>reported</td></tr>
+<tr><td>046</td><td>22</td><td>Lapeer</td><th scope="row">Lapeer County Central Dispatch</th><td>1013</td><td>24015</td><td>2571</td><td>182</td><td>214</td><td>40577</td><td>reported</td></tr>
+<tr><td>047</td><td>22</td><td>Leelanau</td><th scope="row">Leelanau County 911</th><td>482</td><td>5791</td><td>723</td><td>92</td><td>435</td><td>19410</td><td>reported</td></tr>
+<tr><td>048</td><td>22</td><td>Lenawee</td><th scope="row">Lenawee County Sheriffs Office</th><td>2935</td><td>31237</td><td>2674</td><td>394</td><td>672</td><td>76670</td><td>reported</td></tr>
+<tr><td>049</td><td>22</td><td>Livingston</td><th scope="row">Livingston County Central Dispatch</th><td>2171</td><td>59341</td><td>5181</td><td>818</td><td>228</td><td>110630</td><td>reported</td></tr>
+<tr><td>050</td><td>22</td><td>Luce</td><th scope="row">Chippewa County Central Dispatch</th><td>642</td><td>1980</td><td>249</td><td>*</td><td>*</td><td>*</td><td>regional</td></tr>
+<tr><td>051</td><td>22</td><td>Mackinac</td><th scope="row">Chippewa County Central Dispatch</th><td>645</td><td>4916</td><td>629</td><td>*</td><td>*</td><td>*</td><td>regional</td></tr>
+<tr><td>052</td><td>22</td><td>Macomb</td><th scope="row">Center Line Police Department</th><td>93</td><td>5347</td><td>0</td><td>0</td><td>0</td><td>6089</td><td>reported</td></tr>
+<tr><td>053</td><td>22</td><td>Macomb</td><th scope="row">Chesterfield Township Police Dept.</th><td>3086</td><td>16161</td><td>2437</td><td>34</td><td>0</td><td>49278</td><td>reported</td></tr>
+<tr><td>054</td><td>22</td><td>Macomb</td><th scope="row">Macomb County Sheriff's Office</th><td>6063</td><td>141040</td><td>13988</td><td>624</td><td>6783</td><td>157783</td><td>reported</td></tr>
+<tr><td>055</td><td>22</td><td>Macomb</td><th scope="row">Richmond Police Department</th><td>199</td><td>3051</td><td>327</td><td>0</td><td>0</td><td>10649</td><td>reported</td></tr>
+<tr><td>056</td><td>22</td><td>Macomb</td><th scope="row">Romeo Police Department</th><td>288</td><td>2409</td><td>170</td><td>8</td><td>28</td><td>10449</td><td>reported</td></tr>
+<tr><td>057</td><td>22</td><td>Macomb</td><th scope="row">Shelby Township Police Dept.</th><td>7329</td><td>21611</td><td>2760</td><td>37</td><td>0</td><td>39718</td><td>reported</td></tr>
+<tr><td>058</td><td>22</td><td>Macomb</td><th scope="row">South East Regional Emergency Services Authority</th><td>2795</td><td>68145</td><td>5701</td><td>273</td><td>920</td><td>90083</td><td>reported</td></tr>
+<tr><td>059</td><td>22</td><td>Macomb</td><th scope="row">Utica Police Department</th><td>626</td><td>4187</td><td>409</td><td>0</td><td>10</td><td>16733</td><td>reported</td></tr>
+<tr><td>060</td><td>22</td><td>Macomb</td><th scope="row">Warren Police Department</th><td>2887</td><td>89387</td><td>8014</td><td>439</td><td>88</td><td>54148</td><td>reported</td></tr>
+<tr><td>061</td><td>22</td><td>Manistee</td><th scope="row">Manistee County Central Dispatch</th><td>367</td><td>8901</td><td>1222</td><td>63</td><td>123</td><td>19172</td><td>reported</td></tr>
+<tr><td>062</td><td>22</td><td>Marquette</td><th scope="row">Marquette County Central Dispatch</th><td>1111</td><td>17637</td><td>3007</td><td>110</td><td>1032</td><td>83459</td><td>reported</td></tr>
+<tr><td>063</td><td>22</td><td>Marquette</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>-</td><td>-</td><td>-</td><td>149</td><td>236</td><td>70349</td><td>regional</td></tr>
+<tr><td>064</td><td>22</td><td>Mason</td><th scope="row">Mason-Oceana 911</th><td>819</td><td>21786</td><td>2123</td><td>206</td><td>1360</td><td>26876</td><td>reported</td></tr>
+<tr><td>065</td><td>22</td><td>Mecosta</td><th scope="row">Mecola Consolidated Central Dispatch Authority</th><td>662</td><td>24432</td><td>2803</td><td>66</td><td>439</td><td>64148</td><td>reported</td></tr>
+<tr><td>066</td><td>22</td><td>Menominee</td><th scope="row">Menominee County 911 Central Dispatch</th><td>388</td><td>5898</td><td>851</td><td>82</td><td>616</td><td>18132</td><td>reported</td></tr>
+<tr><td>067</td><td>22</td><td>Midland</td><th scope="row">Midland County Central Dispatch</th><td>1723</td><td>37522</td><td>4030</td><td>121</td><td>1837</td><td>23016</td><td>reported</td></tr>
+<tr><td>068</td><td>22</td><td>Missaukee</td><th scope="row">Missaukee County Sheriff's Office</th><td>412</td><td>4233</td><td>446</td><td>17</td><td>381</td><td>7295</td><td>reported</td></tr>
+<tr><td>069</td><td>22</td><td>Monroe</td><th scope="row">Monroe County Central Dispatch</th><td>1870</td><td>58595</td><td>5803</td><td>776</td><td>1376</td><td>91179</td><td>reported</td></tr>
+<tr><td>070</td><td>22</td><td>Montcalm</td><th scope="row">Montcalm County Central Dispatch</th><td>723</td><td>19253</td><td>1895</td><td>227</td><td>1187</td><td>46745</td><td>reported</td></tr>
+<tr><td>071</td><td>22</td><td>Montmorency</td><th scope="row">Montmorency County Central Dispatch Center</th><td>317</td><td>4269</td><td>291</td><td>22</td><td>118</td><td>9460</td><td>reported</td></tr>
+<tr><td>072</td><td>22</td><td>Muskegon</td><th scope="row">Muskegon County Central Dispatch 9-1-1</th><td>6077</td><td>126306</td><td>13437</td><td>439</td><td>2923</td><td>129689</td><td>reported</td></tr>
+<tr><td>073</td><td>22</td><td>Newaygo</td><th scope="row">Newaygo County 911 Central Dispatch</th><td>651</td><td>15880</td><td>1147</td><td>228</td><td>498</td><td>44428</td><td>reported</td></tr>
+<tr><td>074</td><td>22</td><td>Oakland</td><th scope="row">Berkley Department of Public Safety</th><td>130</td><td>4565</td><td>431</td><td>30</td><td>220</td><td>19661</td><td>reported</td></tr>
+<tr><td>075</td><td>22</td><td>Oakland</td><th scope="row">Birmingham Police Department</th><td>245</td><td>7444</td><td>628</td><td>38</td><td>42</td><td>33580</td><td>reported</td></tr>
+<tr><td>076</td><td>22</td><td>Oakland</td><th scope="row">Bloomfield Hills Police Department</th><td>391</td><td>2189</td><td>287</td><td>15</td><td>65</td><td>13494</td><td>reported</td></tr>
+<tr><td>077</td><td>22</td><td>Oakland</td><th scope="row">Bloomfield Township Police Dept.</th><td>636</td><td>15526</td><td>1647</td><td>670</td><td>529</td><td>51538</td><td>reported</td></tr>
+<tr><td>078</td><td>22</td><td>Oakland</td><th scope="row">Farmington Hills Police Department</th><td>1320</td><td>30081</td><td>3812</td><td>896</td><td>2013</td><td>33465</td><td>reported</td></tr>
+<tr><td>079</td><td>22</td><td>Oakland</td><th scope="row">Ferndale Police Department</th><td>289</td><td>11155</td><td>790</td><td>40</td><td>15</td><td>24834</td><td>reported</td></tr>
+<tr><td>080</td><td>22</td><td>Oakland</td><th scope="row">Hazel Park Police Department</th><td>100</td><td>9727</td><td>532</td><td>149</td><td>201</td><td>20001</td><td>reported</td></tr>
+<tr><td>081</td><td>22</td><td>Oakland</td><th scope="row">Madison Heights Police Department</th><td>1106</td><td>12286</td><td>845</td><td>182</td><td>614</td><td>24296</td><td>reported</td></tr>
+<tr><td>082</td><td>22</td><td>Oakland</td><th scope="row">Novi Police Department</th><td>2164</td><td>21812</td><td>3467</td><td>601</td><td>318</td><td>38706</td><td>reported</td></tr>
+<tr><td>083</td><td>22</td><td>Oakland</td><th scope="row">Oak Park Department of Public Safety</th><td>581</td><td>17376</td><td>720</td><td>77</td><td>4</td><td>21580</td><td>reported</td></tr>
+<tr><td>084</td><td>22</td><td>Oakland</td><th scope="row">Oakland County Sheriff Office</th><td>7901</td><td>163975</td><td>19476</td><td>426</td><td>105</td><td>296006</td><td>reported</td></tr>
+<tr><td>085</td><td>22</td><td>Oakland</td><th scope="row">Rochester Police Department</th><td>63</td><td>2598</td><td>322</td><td>70</td><td>23</td><td>16533</td><td>reported</td></tr>
+<tr><td>086</td><td>22</td><td>Oakland</td><th scope="row">Royal Oak Police Department</th><td>769</td><td>17369</td><td>2572</td><td>70</td><td>142</td><td>45858</td><td>reported</td></tr>
+<tr><td>087</td><td>22</td><td>Oakland</td><th scope="row">Southfield Dept. of Public Safety</th><td>3227</td><td>59069</td><td>5449</td><td>1374</td><td>38</td><td>45499</td><td>reported</td></tr>
+<tr><td>088</td><td>22</td><td>Oakland</td><th scope="row">Troy Police Department</th><td>857</td><td>30347</td><td>4482</td><td>593</td><td>365</td><td>60492</td><td>reported</td></tr>
+<tr><td>089</td><td>22</td><td>Oakland</td><th scope="row">Waterford Township Police Department</th><td>675</td><td>24590</td><td>2293</td><td>515</td><td>182</td><td>68813</td><td>reported</td></tr>
+<tr><td>090</td><td>22</td><td>Oakland</td><th scope="row">West Bloomfield Police Department</th><td>595</td><td>19113</td><td>3583</td><td>664</td><td>625</td><td>39358</td><td>reported</td></tr>
+<tr><td>091</td><td>22</td><td>Oakland</td><th scope="row">White Lake Twp. Police Department</th><td>192</td><td>7117</td><td>698</td><td>141</td><td>263</td><td>30204</td><td>reported</td></tr>
+<tr><td>092</td><td>23</td><td>Ogemaw</td><th scope="row">Ogemaw County Emergency Dispatch Authority</th><td>287</td><td>8203</td><td>1366</td><td>96</td><td>572</td><td>23782</td><td>reported</td></tr>
+<tr><td>093</td><td>23</td><td>Ontonagon</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>478</td><td>1503</td><td>75</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>094</td><td>23</td><td>Oscoda</td><th scope="row">Oscoda County Sheriffs Office</th><td>439</td><td>3772</td><td>254</td><td>9</td><td>32</td><td>17700</td><td>reported</td></tr>
+<tr><td>095</td><td>23</td><td>Otsego</td><th scope="row">Michigan State Police - Gaylord Regional Communications Center</th><td>362</td><td>11614</td><td>1020</td><td>579</td><td>7349</td><td>168911</td><td>regional</td></tr>
+<tr><td>096</td><td>23</td><td>Ottawa</td><th scope="row">Ottawa County Central Dispatch Authority</th><td>2406</td><td>80558</td><td>8077</td><td>579</td><td>7349</td><td>168911</td><td>verify</td></tr>
+<tr><td>097</td><td>23</td><td>Presque Isle</td><th scope="row">Presque Isle Central Dispatch</th><td>431</td><td>4087</td><td>618</td><td>4</td><td>14</td><td>4557</td><td>reported</td></tr>
+<tr><td>098</td><td>23</td><td>Roscommon</td><th scope="row">Roscommon County Central Dispatch</th><td>533</td><td>14551</td><td>1421</td><td>92</td><td>562</td><td>22040</td><td>reported</td></tr>
+<tr><td>099</td><td>23</td><td>Saginaw</td><th scope="row">Saginaw County Central Dispatch</th><td>5682</td><td>121808</td><td>12413</td><td>2181</td><td>8702</td><td>57439</td><td>reported</td></tr>
+<tr><td>100</td><td>23</td><td>Sanilac</td><th scope="row">Sanilac County Central Dispatch</th><td>697</td><td>9946</td><td>516</td><td>108</td><td>61</td><td>116248</td><td>reported</td></tr>
+<tr><td>101</td><td>23</td><td>Schoolcraft</td><th scope="row">Michigan State Police - Negaunee Regional Communication Center</th><td>323</td><td>2507</td><td>293</td><td>**</td><td>**</td><td>**</td><td>regional</td></tr>
+<tr><td>102</td><td>23</td><td>Shiawassee</td><th scope="row">Shiawassee County Central Dispatch</th><td>878</td><td>24208</td><td>2519</td><td>104</td><td>669</td><td>32583</td><td>reported</td></tr>
+<tr><td>103</td><td>23</td><td>St. Clair</td><th scope="row">Clay Township Police Department</th><td>60</td><td>3668</td><td>243</td><td>44</td><td>225</td><td>48427</td><td>reported</td></tr>
+<tr><td>104</td><td>23</td><td>St. Clair</td><th scope="row">St. Clair County Central Dispatch</th><td>1960</td><td>52223</td><td>4072</td><td>770</td><td>1433</td><td>119337</td><td>reported</td></tr>
+<tr><td>105</td><td>23</td><td>St. Joseph</td><th scope="row">St. Joseph County Central Dispatch</th><td>1513</td><td>21235</td><td>1581</td><td>394</td><td>1427</td><td>54871</td><td>reported</td></tr>
+<tr><td>106</td><td>23</td><td>Tuscola</td><th scope="row">Tuscola County Central Dispatch</th><td>823</td><td>14669</td><td>1243</td><td>145</td><td>1061</td><td>27815</td><td>reported</td></tr>
+<tr><td>107</td><td>23</td><td>Van Buren</td><th scope="row">Van Buren County Central Dispatch</th><td>1571</td><td>29332</td><td>2478</td><td>397</td><td>1616</td><td>52613</td><td>reported</td></tr>
+<tr><td>108</td><td>23</td><td>Washtenaw</td><th scope="row">Chelsea Police Department</th><td>101</td><td>1473</td><td>980</td><td>13</td><td>4</td><td>6323</td><td>reported</td></tr>
+<tr><td>109</td><td>23</td><td>Washtenaw</td><th scope="row">Eastern Michigan University DPS</th><td>59</td><td>505</td><td>3463</td><td>14</td><td>20</td><td>12643</td><td>reported</td></tr>
+<tr><td>110</td><td>23</td><td>Washtenaw</td><th scope="row">University of Michigan DPSS Dispatch Operations</th><td>10408</td><td>3561</td><td>7571</td><td>325</td><td>74</td><td>167419</td><td>reported</td></tr>
+<tr><td>111</td><td>23</td><td>Washtenaw</td><th scope="row">Washtenaw County Sheriff's Office Metro Dispatch</th><td>3858</td><td>135796</td><td>13032</td><td>836</td><td>247</td><td>113827</td><td>reported</td></tr>
+<tr><td>112</td><td>23</td><td>Wayne - Conference of Eastern Wayne</td><th scope="row">Grosse Pointe Farms DPS</th><td>73</td><td>1831</td><td>227</td><td>5</td><td>12</td><td>13452</td><td>reported</td></tr>
+<tr><td>113</td><td>23</td><td>Wayne - Conference of Eastern Wayne</td><th scope="row">Grosse Pointe Park DPS</th><td>942</td><td>3584</td><td>334</td><td>229</td><td>202</td><td>15875</td><td>reported</td></tr>
+<tr><td>114</td><td>23</td><td>Wayne - Conference of Eastern Wayne</td><th scope="row">Grosse Pointe Woods Department of Public Safety</th><td>435</td><td>3245</td><td>922</td><td>598</td><td>173</td><td>20501</td><td>reported</td></tr>
+<tr><td>115</td><td>23</td><td>Wayne - Conference of Eastern Wayne</td><th scope="row">Harper Woods Police Department</th><td>118</td><td>13874</td><td>750</td><td>48</td><td>135</td><td>14215</td><td>reported</td></tr>
+<tr><td>116</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Canton Township Department of Public Safety</th><td>856</td><td>26568</td><td>2192</td><td>123</td><td>168</td><td>91558</td><td>reported</td></tr>
+<tr><td>117</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Dearborn Heights Police Department</th><td>807</td><td>35443</td><td>2443</td><td>67</td><td>59</td><td>32209</td><td>reported</td></tr>
+<tr><td>118</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Dearborn United Dispatch Center</th><td>73</td><td>152666</td><td>0</td><td>433</td><td>181</td><td>93211</td><td>reported</td></tr>
+<tr><td>119</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Huron Township PD</th><td>90</td><td>7944</td><td>528</td><td>12</td><td>356</td><td>19615</td><td>reported</td></tr>
+<tr><td>120</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Livonia Police Department</th><td>2224</td><td>34314</td><td>4688</td><td>659</td><td>185</td><td>---</td><td>incomplete</td></tr>
+<tr><td>121</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Northville Township Department of Public Safety</th><td>164</td><td>6670</td><td>1273</td><td>15</td><td>4</td><td>29148</td><td>reported</td></tr>
+<tr><td>122</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Plymouth Community Communications Center</th><td>313</td><td>10725</td><td>780</td><td>39</td><td>711</td><td>23102</td><td>reported</td></tr>
+<tr><td>123</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Redford Township Police Dept.</th><td>647</td><td>25403</td><td>1675</td><td>130</td><td>60</td><td>---</td><td>incomplete</td></tr>
+<tr><td>124</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Romulus Police Department</th><td>554</td><td>19787</td><td>1436</td><td>158</td><td>174</td><td>26321</td><td>reported</td></tr>
+<tr><td>125</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Van Buren Township Public Safety</th><td>225</td><td>1380</td><td>807</td><td>127</td><td>0</td><td>32969</td><td>reported</td></tr>
+<tr><td>126</td><td>23</td><td>Wayne - Conference of Western Wayne</td><th scope="row">Wayne County Airport Authority</th><td>1726</td><td>3725</td><td>504</td><td>48</td><td>119</td><td>107401</td><td>reported</td></tr>
+<tr><td>127</td><td>24</td><td>Wayne - Detroit Service District</td><th scope="row">Detroit Emergency Telephone District</th><td>31299</td><td>904705</td><td>73351</td><td>4000</td><td>469</td><td>107613</td><td>reported</td></tr>
+<tr><td>128</td><td>24</td><td>Wayne - Detroit Service District</td><th scope="row">Hamtramck Police Department</th><td>102</td><td>13612</td><td>762</td><td>1</td><td>209</td><td>19301</td><td>reported</td></tr>
+<tr><td>129</td><td>24</td><td>Wayne - Detroit Service District</td><th scope="row">Michigan State Police - 2nd District Regional</th><td>66436</td><td>36494</td><td>1592</td><td>0</td><td>1396</td><td>0</td><td>reported</td></tr>
+<tr><td>130</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Brownstown Township Police Dept.</th><td>627</td><td>14758</td><td>1511</td><td>33</td><td>508</td><td>10000</td><td>reported</td></tr>
+<tr><td>131</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Downriver Central Dispatch</th><td>2406</td><td>62179</td><td>4418</td><td>182</td><td>1231</td><td>121432</td><td>reported</td></tr>
+<tr><td>132</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Downriver Mutual Aid 911 Call Center</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>zero</td></tr>
+<tr><td>133</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Ecorse Police Department</th><td>112</td><td>1927</td><td>64</td><td>4</td><td>0</td><td>---</td><td>incomplete</td></tr>
+<tr><td>134</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Flat Rock Police Department</th><td>378</td><td>3502</td><td>222</td><td>0</td><td>29</td><td>11500</td><td>reported</td></tr>
+<tr><td>135</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Gibraltar Police Department</th><td>297</td><td>2371</td><td>291</td><td>18</td><td>41</td><td>---</td><td>incomplete</td></tr>
+<tr><td>136</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Grosse Ile Township Police Dept.</th><td>204</td><td>1246</td><td>193</td><td>0</td><td>16</td><td>8233</td><td>reported</td></tr>
+<tr><td>137</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">River Rouge Police Department</th><td>627</td><td>7682</td><td>379</td><td>2</td><td>131</td><td>---</td><td>incomplete</td></tr>
+<tr><td>138</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Riverview Police Department</th><td>1098</td><td>3497</td><td>586</td><td>5</td><td>73</td><td>13901</td><td>reported</td></tr>
+<tr><td>139</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Taylor Police Department</th><td>1427</td><td>39352</td><td>2636</td><td>54</td><td>4</td><td>61578</td><td>reported</td></tr>
+<tr><td>140</td><td>24</td><td>Wayne - Downriver Community Conference/Mutual Aid</td><th scope="row">Woodhaven Police Department</th><td>136</td><td>4741</td><td>609</td><td>0</td><td>96</td><td>4445</td><td>reported</td></tr>
+<tr><td>141</td><td>24</td><td>Wexford</td><th scope="row">Wexford County Central Dispatch</th><td>540</td><td>13407</td><td>1403</td><td>161</td><td>837</td><td>36757</td><td>reported</td></tr>
+</tbody></table>
+</div>
+</details>
+</section>
+<section class="essay">
+<h2>What a director can learn from the line count</h2>
+<p>Ask a supervisor to pull a sample of administrative calls. How many were routine questions? How many required someone at the console to take over? The line a person dialed tells you where the call entered the center. It says little about the work that followed.</p>
+<p>Take a request for a report. The caller may need a copy of a document, or something may have changed while they were on the phone. <a href="/911/#dispatcher-handoff">Try a handoff exercise</a> to see what an incomplete summary leaves out.</p>
+<h3>Why a percentage can be missing</h3>
+<p>The table covers reporting rows. A center may serve several counties, and a county may have several centers. Page 24 explains the regional arrangements for Chippewa, Negaunee and Gaylord. Their subtotal lines below the state total are excluded. The comparison withholds percentages for those 12 regional rows, six incomplete rows and one all-zero row.</p>
+<p>One additional row needs a check. In the <a href="https://www.michigan.gov/msp/-/media/Project/Websites/msp/911/About-SNC-Page/Annual-Reports/2026-Annual-Report-to-the-Michigan-Legislature.pdf#page=23">Otsego and Ottawa entries on page 23</a>, the state prints the same two text counts and the same administrative count. Both entries retain the published numbers. Ottawa is marked “verify” and Otsego is already regional. The report alone cannot explain the match.</p>
+<h3>How to check the spreadsheet</h3>
+<p>The numeric cells reproduce all six totals on page 24. Statewide, 303,580 wireline, 4,921,799 wireless and 466,928 voice over IP calls sum to 5,692,307 voice calls. The other columns show 6,653,312 administrative calls, 47,176 texts to 911 and 124,750 texts from 911. Adding the numeric entries checks the transcription. It does not establish that the underlying reports are complete.</p>
+<p>To understand a busy shift, start with the time each call came in. The <a href="/911/#ten-minutes">two-hour exercise</a> shows how the same call count can hide very different peaks.</p>
+<figure><a href="michigan-911-call-mix.png" download><img src="michigan-911-call-mix.png" width="1200" height="630" loading="lazy" alt="Administrative calls made up 58.9% in Bay and 29.1% in Saginaw in 2025."></a><figcaption><a href="michigan-911-call-mix.png" download>Download the Bay and Saginaw chart</a> (PNG). This figure always shows the original pair. Use the print button for your selected rows.</figcaption></figure>
+</section>
+</main>
+<footer><a href="/911/">Chris Izworski · Michigan 911</a>Independent analysis of published data</footer>
+</body></html>

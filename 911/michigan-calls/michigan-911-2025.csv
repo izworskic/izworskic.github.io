@@ -1,0 +1,142 @@
+row,page,area,answering_point,wireline,wireless,voip,text_to_911,text_from_911,administrative,coverage
+001,21,Alcona,Alcona County Central Dispatch,223,3810,289,49,135,24403,reported
+002,21,Alger,Alger County Sheriff Department,763,2363,124,82,191,30973,reported
+003,21,Allegan,Allegan County Central Dispatch,1453,34134,2471,642,706,63714,reported
+004,21,Alpena,Alpena County E911/Central Dispatch,585,8674,1569,137,297,33743,reported
+005,21,Antrim,Antrim County Central Dispatch,159,8912,806,53,847,15545,reported
+006,21,Arenac,Arenac County Central Dispatch,18468,7674,439,69,690,284,reported
+007,21,Baraga,Michigan State Police - Negaunee Regional Communications Center,415,2401,47,**,**,**,regional
+008,21,Barry,Barry County Central Dispatch,1724,14460,817,232,961,34568,reported
+009,21,Bay,Bay County Central Dispatch,2844,61014,6673,534,447,101093,reported
+010,21,Benzie,Benzie County Central Dispatch,244,6420,520,51,425,20010,reported
+011,21,Berrien,Berrien County Public Safety Communication Center,1868,65556,5596,401,5889,96660,reported
+012,21,Berrien,Niles Police Department,78,4715,695,148,122,30570,reported
+013,21,Branch,Branch County Central Dispatch,1328,18954,1209,51,69,34210,reported
+014,21,Calhoun,Calhoun County Consolidated Dispatch Authority,3479,80491,6526,1387,3061,89828,reported
+015,21,Cass,Cass County Sheriff's Office,1111,15288,1189,494,811,43441,reported
+016,21,Charlevoix,"Charlevoix, Cheboygan and Emmet Central Dispatch",1886,52499,5575,432,2453,32224,reported
+017,21,Chippewa,Chippewa County Central Dispatch,999,15680,1970,76,1241,50430,regional
+018,21,Clare,Clare County Central Dispatch,336,12417,1064,158,760,21433,reported
+019,21,Clinton,Clinton County Central Dispatch,1354,24146,3058,78,1581,26628,reported
+020,21,Crawford,Michigan State Police - Gaylord Regional Communications Center,294,6015,379,***,***,***,regional
+021,21,Delta,Delta County Central Dispatch,271,9719,1843,159,701,27458,reported
+022,21,Dickinson,Dickinson County Central Dispatch,257,5934,1230,123,716,45100,reported
+023,21,Eaton,Eaton County Central Dispatch,2126,39176,4097,372,400,67116,reported
+024,21,Genesee,Fenton Police Department,265,5115,705,92,554,25071,reported
+025,21,Genesee,Genesee County 9-1-1 Authority,6743,302417,26791,6555,1822,82722,reported
+026,21,Gladwin,Gladwin County Central Dispatch,491,6989,880,---,---,51264,incomplete
+027,21,Gogebic,Michigan State Police - Negaunee Regional Communication Center,400,4348,780,**,**,**,regional
+028,21,Grand Traverse,Grand Traverse Central Dispatch,1069,40809,4988,363,2741,58726,reported
+029,21,Gratiot,Gratiot County Central Dispatch,243,13673,964,107,155,37976,reported
+030,21,Hillsdale,Hillsdale County Central Dispatch,15434,19172,3923,157,839,26222,reported
+031,21,Houghton,Michigan State Police - Negaunee Regional Communication Center,1076,8032,1120,**,**,**,regional
+032,21,Huron,Huron County Central Dispatch,511,9660,587,250,1,50052,reported
+033,21,Ingham,Ingham County 911 Central Dispatch,3725,158579,18783,1616,12590,206781,reported
+034,21,Ionia,Ionia County Central Dispatch,405,20408,3842,55,107,56544,reported
+035,21,Iosco,Iosco County Central Dispatch,273,8370,1474,224,136,25743,reported
+036,21,Iron,Iron County Central Dispatch,428,4202,362,233,394,16211,reported
+037,21,Isabella,Central Michigan University,1252,0,0,0,0,13530,reported
+038,21,Isabella,Isabella County Central Dispatch,895,21333,1321,62,162,41380,reported
+039,21,Jackson,Jackson County Central Dispatch,3249,102309,9514,1559,256,72453,reported
+040,21,Kalamazoo,Kalamazoo County Consolidated Dispatch Authority,1780,144631,16371,1929,4234,301039,reported
+041,21,Kalkaska,Kalkaska County Central Dispatch,325,8469,728,52,54,18262,reported
+042,22,Kent,Grand Rapids Emergency Communications Center,2896,105324,7607,431,8063,123499,reported
+043,22,Kent,Kent County Sheriff Dept.,3984,149837,12985,1914,3679,207624,reported
+044,22,Keweenaw,Michigan State Police - Negaunee Regional Communication Center,109,783,71,**,**,**,regional
+045,22,Lake,Lake County Central Dispatch,342,5367,213,50,196,18916,reported
+046,22,Lapeer,Lapeer County Central Dispatch,1013,24015,2571,182,214,40577,reported
+047,22,Leelanau,Leelanau County 911,482,5791,723,92,435,19410,reported
+048,22,Lenawee,Lenawee County Sheriffs Office,2935,31237,2674,394,672,76670,reported
+049,22,Livingston,Livingston County Central Dispatch,2171,59341,5181,818,228,110630,reported
+050,22,Luce,Chippewa County Central Dispatch,642,1980,249,*,*,*,regional
+051,22,Mackinac,Chippewa County Central Dispatch,645,4916,629,*,*,*,regional
+052,22,Macomb,Center Line Police Department,93,5347,0,0,0,6089,reported
+053,22,Macomb,Chesterfield Township Police Dept.,3086,16161,2437,34,0,49278,reported
+054,22,Macomb,Macomb County Sheriff's Office,6063,141040,13988,624,6783,157783,reported
+055,22,Macomb,Richmond Police Department,199,3051,327,0,0,10649,reported
+056,22,Macomb,Romeo Police Department,288,2409,170,8,28,10449,reported
+057,22,Macomb,Shelby Township Police Dept.,7329,21611,2760,37,0,39718,reported
+058,22,Macomb,South East Regional Emergency Services Authority,2795,68145,5701,273,920,90083,reported
+059,22,Macomb,Utica Police Department,626,4187,409,0,10,16733,reported
+060,22,Macomb,Warren Police Department,2887,89387,8014,439,88,54148,reported
+061,22,Manistee,Manistee County Central Dispatch,367,8901,1222,63,123,19172,reported
+062,22,Marquette,Marquette County Central Dispatch,1111,17637,3007,110,1032,83459,reported
+063,22,Marquette,Michigan State Police - Negaunee Regional Communication Center,-,-,-,149,236,70349,regional
+064,22,Mason,Mason-Oceana 911,819,21786,2123,206,1360,26876,reported
+065,22,Mecosta,Mecola Consolidated Central Dispatch Authority,662,24432,2803,66,439,64148,reported
+066,22,Menominee,Menominee County 911 Central Dispatch,388,5898,851,82,616,18132,reported
+067,22,Midland,Midland County Central Dispatch,1723,37522,4030,121,1837,23016,reported
+068,22,Missaukee,Missaukee County Sheriff's Office,412,4233,446,17,381,7295,reported
+069,22,Monroe,Monroe County Central Dispatch,1870,58595,5803,776,1376,91179,reported
+070,22,Montcalm,Montcalm County Central Dispatch,723,19253,1895,227,1187,46745,reported
+071,22,Montmorency,Montmorency County Central Dispatch Center,317,4269,291,22,118,9460,reported
+072,22,Muskegon,Muskegon County Central Dispatch 9-1-1,6077,126306,13437,439,2923,129689,reported
+073,22,Newaygo,Newaygo County 911 Central Dispatch,651,15880,1147,228,498,44428,reported
+074,22,Oakland,Berkley Department of Public Safety,130,4565,431,30,220,19661,reported
+075,22,Oakland,Birmingham Police Department,245,7444,628,38,42,33580,reported
+076,22,Oakland,Bloomfield Hills Police Department,391,2189,287,15,65,13494,reported
+077,22,Oakland,Bloomfield Township Police Dept.,636,15526,1647,670,529,51538,reported
+078,22,Oakland,Farmington Hills Police Department,1320,30081,3812,896,2013,33465,reported
+079,22,Oakland,Ferndale Police Department,289,11155,790,40,15,24834,reported
+080,22,Oakland,Hazel Park Police Department,100,9727,532,149,201,20001,reported
+081,22,Oakland,Madison Heights Police Department,1106,12286,845,182,614,24296,reported
+082,22,Oakland,Novi Police Department,2164,21812,3467,601,318,38706,reported
+083,22,Oakland,Oak Park Department of Public Safety,581,17376,720,77,4,21580,reported
+084,22,Oakland,Oakland County Sheriff Office,7901,163975,19476,426,105,296006,reported
+085,22,Oakland,Rochester Police Department,63,2598,322,70,23,16533,reported
+086,22,Oakland,Royal Oak Police Department,769,17369,2572,70,142,45858,reported
+087,22,Oakland,Southfield Dept. of Public Safety,3227,59069,5449,1374,38,45499,reported
+088,22,Oakland,Troy Police Department,857,30347,4482,593,365,60492,reported
+089,22,Oakland,Waterford Township Police Department,675,24590,2293,515,182,68813,reported
+090,22,Oakland,West Bloomfield Police Department,595,19113,3583,664,625,39358,reported
+091,22,Oakland,White Lake Twp. Police Department,192,7117,698,141,263,30204,reported
+092,23,Ogemaw,Ogemaw County Emergency Dispatch Authority,287,8203,1366,96,572,23782,reported
+093,23,Ontonagon,Michigan State Police - Negaunee Regional Communication Center,478,1503,75,**,**,**,regional
+094,23,Oscoda,Oscoda County Sheriffs Office,439,3772,254,9,32,17700,reported
+095,23,Otsego,Michigan State Police - Gaylord Regional Communications Center,362,11614,1020,579,7349,168911,regional
+096,23,Ottawa,Ottawa County Central Dispatch Authority,2406,80558,8077,579,7349,168911,verify
+097,23,Presque Isle,Presque Isle Central Dispatch,431,4087,618,4,14,4557,reported
+098,23,Roscommon,Roscommon County Central Dispatch,533,14551,1421,92,562,22040,reported
+099,23,Saginaw,Saginaw County Central Dispatch,5682,121808,12413,2181,8702,57439,reported
+100,23,Sanilac,Sanilac County Central Dispatch,697,9946,516,108,61,116248,reported
+101,23,Schoolcraft,Michigan State Police - Negaunee Regional Communication Center,323,2507,293,**,**,**,regional
+102,23,Shiawassee,Shiawassee County Central Dispatch,878,24208,2519,104,669,32583,reported
+103,23,St. Clair,Clay Township Police Department,60,3668,243,44,225,48427,reported
+104,23,St. Clair,St. Clair County Central Dispatch,1960,52223,4072,770,1433,119337,reported
+105,23,St. Joseph,St. Joseph County Central Dispatch,1513,21235,1581,394,1427,54871,reported
+106,23,Tuscola,Tuscola County Central Dispatch,823,14669,1243,145,1061,27815,reported
+107,23,Van Buren,Van Buren County Central Dispatch,1571,29332,2478,397,1616,52613,reported
+108,23,Washtenaw,Chelsea Police Department,101,1473,980,13,4,6323,reported
+109,23,Washtenaw,Eastern Michigan University DPS,59,505,3463,14,20,12643,reported
+110,23,Washtenaw,University of Michigan DPSS Dispatch Operations,10408,3561,7571,325,74,167419,reported
+111,23,Washtenaw,Washtenaw County Sheriff's Office Metro Dispatch,3858,135796,13032,836,247,113827,reported
+112,23,Wayne - Conference of Eastern Wayne,Grosse Pointe Farms DPS,73,1831,227,5,12,13452,reported
+113,23,Wayne - Conference of Eastern Wayne,Grosse Pointe Park DPS,942,3584,334,229,202,15875,reported
+114,23,Wayne - Conference of Eastern Wayne,Grosse Pointe Woods Department of Public Safety,435,3245,922,598,173,20501,reported
+115,23,Wayne - Conference of Eastern Wayne,Harper Woods Police Department,118,13874,750,48,135,14215,reported
+116,23,Wayne - Conference of Western Wayne,Canton Township Department of Public Safety,856,26568,2192,123,168,91558,reported
+117,23,Wayne - Conference of Western Wayne,Dearborn Heights Police Department,807,35443,2443,67,59,32209,reported
+118,23,Wayne - Conference of Western Wayne,Dearborn United Dispatch Center,73,152666,0,433,181,93211,reported
+119,23,Wayne - Conference of Western Wayne,Huron Township PD,90,7944,528,12,356,19615,reported
+120,23,Wayne - Conference of Western Wayne,Livonia Police Department,2224,34314,4688,659,185,---,incomplete
+121,23,Wayne - Conference of Western Wayne,Northville Township Department of Public Safety,164,6670,1273,15,4,29148,reported
+122,23,Wayne - Conference of Western Wayne,Plymouth Community Communications Center,313,10725,780,39,711,23102,reported
+123,23,Wayne - Conference of Western Wayne,Redford Township Police Dept.,647,25403,1675,130,60,---,incomplete
+124,23,Wayne - Conference of Western Wayne,Romulus Police Department,554,19787,1436,158,174,26321,reported
+125,23,Wayne - Conference of Western Wayne,Van Buren Township Public Safety,225,1380,807,127,0,32969,reported
+126,23,Wayne - Conference of Western Wayne,Wayne County Airport Authority,1726,3725,504,48,119,107401,reported
+127,24,Wayne - Detroit Service District,Detroit Emergency Telephone District,31299,904705,73351,4000,469,107613,reported
+128,24,Wayne - Detroit Service District,Hamtramck Police Department,102,13612,762,1,209,19301,reported
+129,24,Wayne - Detroit Service District,Michigan State Police - 2nd District Regional,66436,36494,1592,0,1396,0,reported
+130,24,Wayne - Downriver Community Conference/Mutual Aid,Brownstown Township Police Dept.,627,14758,1511,33,508,10000,reported
+131,24,Wayne - Downriver Community Conference/Mutual Aid,Downriver Central Dispatch,2406,62179,4418,182,1231,121432,reported
+132,24,Wayne - Downriver Community Conference/Mutual Aid,Downriver Mutual Aid 911 Call Center,0,0,0,0,0,0,zero
+133,24,Wayne - Downriver Community Conference/Mutual Aid,Ecorse Police Department,112,1927,64,4,0,---,incomplete
+134,24,Wayne - Downriver Community Conference/Mutual Aid,Flat Rock Police Department,378,3502,222,0,29,11500,reported
+135,24,Wayne - Downriver Community Conference/Mutual Aid,Gibraltar Police Department,297,2371,291,18,41,---,incomplete
+136,24,Wayne - Downriver Community Conference/Mutual Aid,Grosse Ile Township Police Dept.,204,1246,193,0,16,8233,reported
+137,24,Wayne - Downriver Community Conference/Mutual Aid,River Rouge Police Department,627,7682,379,2,131,---,incomplete
+138,24,Wayne - Downriver Community Conference/Mutual Aid,Riverview Police Department,1098,3497,586,5,73,13901,reported
+139,24,Wayne - Downriver Community Conference/Mutual Aid,Taylor Police Department,1427,39352,2636,54,4,61578,reported
+140,24,Wayne - Downriver Community Conference/Mutual Aid,Woodhaven Police Department,136,4741,609,0,96,4445,reported
+141,24,Wexford,Wexford County Central Dispatch,540,13407,1403,161,837,36757,reported
