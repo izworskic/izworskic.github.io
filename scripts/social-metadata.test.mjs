@@ -56,14 +56,17 @@ test('career record and fictional handoff link to distinct, visible sections', a
   }
 });
 
-test('About presents both the portrait and the garden photograph with their own sources', async () => {
+test('About preserves the river, harvest and portrait images with their own sources', async () => {
   const { readFileSync } = await import('node:fs');
   const get = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
   const html = get('about/index.html');
   const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const page = nodes.find(n => n['@type'] === 'ProfilePage');
   const photo = page.primaryImageOfPage;
-  const garden = page.image.find(n => n['@type'] === 'ImageObject');
+  const garden = page.image.find(n => n['@id'].endsWith('#photo'));
+  const portrait = page.image.find(n => n['@id'].endsWith('#portrait'));
+  assert.equal(photo.creditText, 'Chris Izworski collection');
+  assert.equal(new Set([photo, garden, portrait].map(n => n.contentUrl)).size, 3);
   const entry = get('sitemap.xml').split('<loc>' + page.url + '</loc>')[1].split('</url>')[0];
   assert.equal(nodes.find(n => n['@type'] === 'Person').image, photo.contentUrl);
   assert.equal(page.image[0]['@id'], photo['@id']);
@@ -71,8 +74,8 @@ test('About presents both the portrait and the garden photograph with their own 
   assert.ok(html.includes('property="og:image" content="' + photo.contentUrl + '"'));
   assert.ok(html.includes('name="twitter:image" content="' + photo.contentUrl + '"'));
   const images = [...html.matchAll(/<img src="([^"]+)"[^>]*>/g)];
-  assert.equal(images.length, 2);
-  for (const [idx, image] of [photo, garden].entries()) {
+  assert.equal(images.length, 3);
+  for (const [idx, image] of [photo, garden, portrait].entries()) {
     const [tag, src] = images[idx];
     assert.equal(new URL(src, page.url).href, image.contentUrl);
     assert.ok(tag.includes('alt="' + image.caption + '"'));
@@ -284,5 +287,31 @@ test('the 100-call example stays fictional, credited and consistent across the p
   for(const domain of ['www.apcointl.org','www.michigan.gov','www.wcmu.org']) {
     assert.ok(page.citation.some(url => new URL(url).hostname === domain && html.includes('href="' + url + '"')));
   }
+  assert.equal(syncMetadata(html),html);
+});
+
+test('field notebook keeps three credited examples, a local comparison and working paths from the profiles', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const path = 'saginaw-bay/notebook/';
+  const html = read(path+'index.html');
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const examples = graph.filter(n => n['@type'] === 'ImageObject');
+  const app = graph.find(n => n['@type'] === 'WebApplication');
+  const listing = read('sitemap.xml').split('<loc>'+app.url+'</loc>')[1].split('</url>')[0];
+  assert.equal(examples.length,3);
+  for (const photo of examples) {
+    assert.ok(html.includes('src="'+photo.contentUrl+'"'));
+    assert.ok(listing.includes('<image:loc>'+photo.contentUrl+'</image:loc>'));
+    assert.ok(photo.creditText.includes('Chris Izworski'));
+  }
+  for (const source of ['index.html','about/index.html','saginaw-bay/index.html']) {
+    assert.ok(read(source).includes('href="/'+path+'"'));
+  }
+  assert.equal((html.match(/type="file"/g)||[]).length,2);
+  const js = read(path+'notebook.js');
+  assert.match(js,/URL\.createObjectURL/);
+  assert.match(js,/URL\.revokeObjectURL/);
+  assert.doesNotMatch(js,/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|WebSocket)\b/);
   assert.equal(syncMetadata(html),html);
 });
