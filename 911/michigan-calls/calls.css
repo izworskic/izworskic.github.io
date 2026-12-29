@@ -1,0 +1,86 @@
+:root{--ink:#102d38;--sea:#086462;--clay:#aa4326;--soft:#4a6065;--paper:#faf9f3;--rule:#cbd5d1;color:var(--ink);font:17px/1.55 'Open Sans',Arial,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure{margin:0}
+nav,main,footer{width:min(100% - 44px,1000px);margin:auto}
+nav,footer,.tools,.picks,.pair,.key{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+nav{padding:18px 0;border-bottom:1px solid var(--ink);font-size:.9rem}
+nav a:first-child{font-weight:800;letter-spacing:-.04em;margin-right:auto;color:var(--ink);font-size:1.13rem;text-decoration:none}
+a{color:var(--sea);text-underline-offset:.17em}
+a:hover{text-decoration-thickness:2px}
+header{padding:32px 0 25px}
+.tag,.rowid,thead,.eyebrow,label{font:bold .78rem/1.4 'Open Sans',Arial,sans-serif;text-transform:uppercase;letter-spacing:.075em;color:var(--sea)}
+h1,h2{font:normal clamp(2.45rem,5vw,4rem)/1.06 Georgia,serif;letter-spacing:-.043em;text-wrap:balance}
+h1{margin:10px 0 14px}
+header p:not(.tag),.essay>p{max-width:71ch}
+.byline{font-size:.88rem;margin-top:14px;color:var(--soft)}
+h2{font-size:clamp(1.65rem,3.7vw,2.3rem);margin:0 0 10px}
+h3{font-size:1.11rem;line-height:1.23;letter-spacing:-.02em;margin:6px 0}
+section{border-top:1px solid var(--rule);padding:24px 0}
+#compare{border-top:3px solid var(--ink)}
+.pair,.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.picks{margin:12px 0}
+select,input,button{font:inherit;font-size:.95rem;color:var(--ink);border:1px solid #889b9f;background:#fff;padding:10px 12px;max-width:100%;min-height:45px;border-radius:4px}
+select,input{width:100%;display:block;letter-spacing:normal;text-transform:none;margin-top:4px}
+button,select,summary{cursor:pointer}
+button:hover{background:#e6f1ec}
+:focus-visible{outline:3px solid #2251ae;outline-offset:3px}
+article{background:#fff;border:1px solid var(--rule);padding:18px 22px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.number{font:bold clamp(2.7rem,5vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.045em;color:var(--sea);margin-top:auto;padding-top:8px}
+.unavailable{font:700 1.25rem/1.2 'Open Sans',Arial,sans-serif;letter-spacing:-.01em}
+.measure,.ref,.fine,.tools,.byline,.key{font-size:.86rem}
+.measure,.fine{color:var(--soft)}
+.bar{background:var(--clay);height:17px;margin:13px 0 4px}
+.bar span{display:block;height:100%;background:var(--sea);border-right:1px solid white}
+.values{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:.8rem}
+.values b{display:block;font-size:1.22rem;line-height:1.4}
+.values span:first-child{color:var(--sea)}
+.values span:last-child{color:var(--clay);text-align:right;margin-left:auto}
+#result{font-weight:700;margin-top:16px}
+.tools{margin:16px 0 4px;gap:10px 14px}
+.tools button{font-size:.88rem;font-weight:600}
+#copy{background:var(--sea);color:white;border:1px solid var(--sea)}
+#status{font-size:.85rem}
+table{width:100%;border-collapse:collapse;background:white;font-size:.95rem}
+caption{text-align:left;font-weight:bold;padding:6px 0 12px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{color:white;background:var(--ink);padding-block:11px}
+tbody th{font-weight:500}
+tbody tr:nth-child(even){background:#f1f4f2}
+.fine,.essay p+p{margin-top:12px}
+.essay p{line-height:1.65}
+.essay h3{margin-top:18px}
+summary{font-weight:bold;font-size:1.1rem;padding:8px 0}
+details label{display:block;max-width:32rem;margin:16px 0}
+.scroll{overflow:auto;max-height:min(65vh,580px);margin-top:12px}
+#directory{min-width:1070px;font-size:.83rem}
+#directory td:nth-child(3),#directory td:nth-child(4),#directory th:nth-child(3),#directory th:nth-child(4){text-align:left}
+#directory thead{position:sticky;top:0}
+#directory th,#directory td{padding:8px}
+#directory thead{font-size:.69rem}
+footer{padding:18px 0 36px;border-top:1px solid var(--ink);font-size:.9rem}
+footer a{margin-right:auto}
+@media(max-width:650px){
+ :root{font-size:16px}nav,main,footer{width:calc(100% - 32px)}nav{gap:10px 16px;padding:12px 0}nav a:first-child{width:100%}
+ header{padding:22px 0}h1{font-size:2.36rem}h2{font-size:1.67rem}
+ .pair,.picks{grid-template-columns:minmax(0,1fr);gap:10px}
+ article{padding:14px}section{padding:18px 0}.number{font-size:2.4rem}.unavailable{font-size:1.16rem}
+ .values{margin-bottom:2px}.ref{align-self:flex-start;padding:8px 0}select,input{font-size:16px}
+ th,td{padding:8px 5px;overflow-wrap:anywhere}#breakdown{table-layout:fixed;font-size:.85rem}#breakdown th:first-child{width:35%}thead{font-size:.73rem}
+}
+@media print{
+ @page{margin:12mm} :root{font-size:10pt;background:white}nav,.tools,.picks,#status,details,footer,.essay,.archive{display:none}
+ main{width:auto}header,section{padding:8px 0}h1{font-size:24pt}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar,thead th{print-color-adjust:exact;-webkit-print-color-adjust:exact}.number{font-size:24pt}.unavailable{font-size:14pt}
+ .ref{color:var(--ink)}article{padding:12px}td,th{padding:5px}#pdf:after{content:" · izworskic.github.io/911/michigan-calls/"}
+}
+.nav-inner{display:flex;align-items:center;flex-wrap:wrap;gap:6px 21px;width:100%}
+.nav-inner strong{margin-right:auto;font-size:1.08rem;letter-spacing:-.04em}
+.nav-inner a{padding:5px 0}
+figure{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin-top:24px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+figure a:first-child{max-width:min(100%,330px)}
+figcaption{flex:1 1 18rem}
+@media(max-width:650px){.nav-inner{gap:3px 15px}.nav-inner strong{width:100%}.nav-inner a{font-size:.91rem}nav{padding-bottom:8px}label select{font-weight:400}}
+@media print{nav{display:none}header h1{font-size:21pt}header>p:not(.tag,.byline){display:none}}

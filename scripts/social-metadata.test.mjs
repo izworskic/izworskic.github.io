@@ -210,3 +210,51 @@ test('the Saginaw Bay page keeps its shoreline preview and shows the named garde
     assert.ok(entry.includes('<image:loc>' + contentUrl + '</image:loc>'));
   }
 });
+
+test('The Michigan comparison matches all six state totals and retains every source marker', async () => {
+  const { readFileSync } = await import('node:fs');
+  const get = path => readFileSync(new URL('../' + path, import.meta.url),'utf8');
+  const dir = '911/michigan-calls/';
+  const html = get(dir+'index.html');
+  const table = html.split('<table id="directory">')[1].split('<tbody>')[1].split('</tbody>')[0];
+  const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(v=>v[1]));
+  assert.equal(rows.length,141);
+  const csv = get(dir+'michigan-911-2025.csv').trim().split('\n').slice(1);
+  assert.deepEqual(csv,rows.map(row=>row.map(s=>s.includes(',')?'"'+s+'"':s).join(',')));
+  const sums=Array(6).fill(0);
+  const {voice,share,explain,format} = (await import('../911/michigan-calls/compare.js')).default;
+  for(const [i,row] of rows.entries()) {
+    assert.equal(row.length,11);
+    assert.equal(row[0],String(i+1).padStart(3,'0'));
+    assert.equal(+row[1],i<41?21:i<91?22:i<126?23:24);
+    for (const [j,v] of row.slice(4,10).entries()) {
+      if (/^\d+$/.test(v)) sums[j]+=Number(v);
+      else assert.match(v,/^(?:-|---|\*{1,3})$/);
+    }
+    if(row[10]==='reported') assert.ok(Number.isFinite(share(row)) && share(row)>=0 && share(row)<=100);
+    else assert.equal(share(row),null);
+  }
+  assert.deepEqual(sums,[303580,4921799,466928,47176,124750,6653312]);
+  assert.equal(rows.filter(r=>share(r)!==null).length,121);
+  assert.equal(format('0'),'0');
+  assert.equal(format('---'),'Unreported');
+  assert.equal(format('**'),'Shared');
+  assert.equal(voice(rows[62]),null);
+  assert.deepEqual(rows[94].slice(7,10),rows[95].slice(7,10));
+  assert.equal(rows[95][10],'verify');
+  assert.equal(voice(rows[8]),70531);
+  assert.equal(voice(rows[98]),139903);
+  assert.match(explain(rows[8],rows[98]),/29.8 percentage points higher in A/);
+  assert.match(explain(rows[8],rows[8]),/same row/);
+  assert.match(explain(rows[8],rows[95]),/cannot support/);
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+  const dataset=graph.find(n=>n['@type']==='Dataset');
+  const page=graph.find(n=>n['@type']==='WebPage');
+  assert.equal(dataset.creator['@id'],'https://chrisizworski.com/#person');
+  assert.equal(dataset.distribution.contentUrl,page.url+'michigan-911-2025.csv');
+  assert.ok(get('sitemap.xml').includes('<loc>'+page.url+'</loc><lastmod>'+page.dateModified+'</lastmod>'));
+  for(const ref of ['911','projects']) assert.ok(get(ref+'/index.html').includes('href="/'+dir+'"'));
+  const png=readFileSync(new URL('../'+dir+'michigan-911-call-mix.png',import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+  assert.equal(syncMetadata(html),html);
+});
