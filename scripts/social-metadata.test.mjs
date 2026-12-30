@@ -315,3 +315,26 @@ test('field notebook keeps three credited examples, a local comparison and worki
   assert.doesNotMatch(js,/\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|WebSocket)\b/);
   assert.equal(syncMetadata(html),html);
 });
+
+test('About keeps documentary sources separate from personal identifiers', async () => {
+  const {readFileSync} = await import('node:fs');
+  const html = readFileSync(new URL('../about/index.html', import.meta.url), 'utf8');
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const person = graph.find(n => n['@type'] === 'Person');
+  const page = graph.find(n => n['@type'] === 'ProfilePage');
+  const body = html.split('<body>')[1];
+  assert.equal(person.alternateName, 'Christopher Izworski');
+  assert.equal(person.award, 'Michigan APCO Director of the Year (2021)');
+  assert.ok(body.includes('2022 nominations'));
+  assert.ok(body.indexOf('id="riverbank"') < body.indexOf('id="career-timeline"'));
+  assert.equal(page.citation.length, new Set(page.citation).size);
+  for (const link of page.citation) {
+    assert.ok(body.includes('href="'+link+'"'),link);
+    assert.ok(!person.sameAs.includes(link),link);
+  }
+  for (const part of ['Complete%2007292010.pdf#page=21', '2014%203rd%20Quarter%20Report.pdf#page=3',
+      'past-award-winners.html', '/2022-ecc-award-winners/', 'webinar-78131/', '/christopherizworski',
+      '/2023/07/07/', '/2024/08/23/', '/2025/05/21/', 'new-director.html']) {
+    assert.ok(page.citation.some(s => s.includes(part)),part);
+  }
+});
