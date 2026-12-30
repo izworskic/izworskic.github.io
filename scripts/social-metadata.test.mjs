@@ -359,3 +359,30 @@ test('About keeps documentary sources separate from personal identifiers', async
     assert.ok(page.citation.some(s => s.includes(part)),part);
   }
 });
+
+test('Source links match the published accounts and the Bay County text counts match the comparison', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const urls = {
+    about: ['how_911_changed_bay_countys_em_1.html'],
+    '911': ['next_bay_county_911_director_p.html', 'saginaw-county-central-dispatch-gets-new-director.html', 'Legislature.pdf#page=21'],
+    'saginaw-bay': ['saveourshoreline.org/board-of-directors', 'saveourshoreline.org/christopherizworski']
+  };
+  for (const [slug, suffixes] of Object.entries(urls)) {
+    const html = read(slug + '/index.html');
+    const body = html.split('<body')[1];
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1])['@graph']);
+    const page = nodes.find(n => n.url === 'https://izworskic.github.io/' + slug + '/');
+    for (const suffix of suffixes) {
+      const source = page.citation.find(url => url.endsWith(suffix));
+      assert.ok(source && body.includes('href="' + source + '"'), slug + ' missing ' + suffix);
+    }
+  }
+  const data = read('911/michigan-calls/michigan-911-2025.csv').trim().split('\n');
+  const bay = data.find(row => row.includes(',Bay County Central Dispatch,')).split(',');
+  const note = read('911/index.html').split('id="bay-county-texts"')[1].split('<h3>')[0];
+  assert.ok(note.includes(bay[7] + ' texts to 911 and ' + bay[8] + ' texts from 911'));
+  assert.ok(note.includes('href="/911/michigan-calls/#breakdown"'));
+  assert.ok(read('911/michigan-calls/index.html').includes('id="breakdown"'));
+});
