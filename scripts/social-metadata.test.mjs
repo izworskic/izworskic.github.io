@@ -51,10 +51,29 @@ test('career record and fictional handoff link to distinct, visible sections', a
     const page = nodes.find(n => n.url === address);
     assert.equal(page.about['@id'], 'https://chrisizworski.com/#person');
     assert.ok(sitemap.includes('<loc>' + address + '</loc><lastmod>' + page.dateModified + '</lastmod>'));
-    const source = path === 'about' ? 'next_bay_county_911_director_p.html' : '02-12-13%20Results.pdf#page=27';
+    const source = path === 'about' ? 'next_bay_county_911_director_p.html' : 'bay_midland_and_tuscola_county.html';
     assert.ok(html.split('<body')[1].includes(source));
     assert.equal(syncMetadata(html), html);
   }
+});
+
+test('Dispatch service links the award, nomination, planning roster and regional proposal to their sources', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../911/index.html', import.meta.url), 'utf8');
+  const body = html.split('<body')[1];
+  const page = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+    .find(n => n.url === 'https://izworskic.github.io/911/');
+  assert.doesNotMatch(html, /02-12-13%20Results\.pdf/);
+  for (const [suffix, text] of [
+    ['past-award-winners.html', '2021 director award'],
+    ['2022-ecc-award-winners/', '2022 nominees for Communications Center Director of the Year'],
+    ['1-30-2025-local-emergency-planning-committee.pdf', 'January 2025 Local Emergency Planning Committee roster'],
+    ['bay_midland_and_tuscola_county.html', 'MLive’s 2014 report']
+  ]) {
+    const url = page.citation.find(item => typeof item === 'string' && item.endsWith(suffix));
+    assert.ok(url && body.includes('<a href="' + url + '">' + text), suffix);
+  }
+  assert.ok(body.includes('proposed digital system'));
 });
 
 test('About preserves the river, harvest and portrait images with their own sources', async () => {
