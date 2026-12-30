@@ -51,7 +51,8 @@ test('career record and fictional handoff link to distinct, visible sections', a
     const page = nodes.find(n => n.url === address);
     assert.equal(page.about['@id'], 'https://chrisizworski.com/#person');
     assert.ok(sitemap.includes('<loc>' + address + '</loc><lastmod>' + page.dateModified + '</lastmod>'));
-    assert.ok(html.split('<body')[1].includes('02-12-13%20Results.pdf#page=27'));
+    const source = path === 'about' ? 'next_bay_county_911_director_p.html' : '02-12-13%20Results.pdf#page=27';
+    assert.ok(html.split('<body')[1].includes(source));
     assert.equal(syncMetadata(html), html);
   }
 });
@@ -332,7 +333,8 @@ test('About keeps documentary sources separate from personal identifiers', async
     assert.ok(body.includes('href="'+link+'"'),link);
     assert.ok(!person.sameAs.includes(link),link);
   }
-  for (const part of ['Complete%2007292010.pdf#page=21', '2014%203rd%20Quarter%20Report.pdf#page=3',
+  assert.doesNotMatch(html, /baycountymi\.gov\/Docs\//i);
+  for (const part of ['2009%20Annual%20Report%20Final.pdf', 'Legislature.pdf#page=14',
       'past-award-winners.html', '/2022-ecc-award-winners/', 'webinar-78131/', '/christopherizworski',
       '/2023/07/07/', '/2024/08/23/', '/2025/05/21/', 'new-director.html']) {
     assert.ok(page.citation.some(s => s.includes(part)),part);
