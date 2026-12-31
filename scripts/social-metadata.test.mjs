@@ -355,6 +355,7 @@ test('About keeps documentary sources separate from personal identifiers', async
   assert.doesNotMatch(html, /baycountymi\.gov\/Docs\//i);
   for (const part of ['2009%20Annual%20Report%20Final.pdf', 'Legislature.pdf#page=14',
       'past-award-winners.html', '/2022-ecc-award-winners/', 'webinar-78131/', '/christopherizworski',
+      '911-directors-9213809.php', 'bay_county_emergency_authoriti_1.html', 'it_has_the_potential_to_save_l.html',
       '/2023/07/07/', '/2024/08/23/', '/2025/05/21/', 'new-director.html']) {
     assert.ok(page.citation.some(s => s.includes(part)),part);
   }
@@ -385,4 +386,26 @@ test('Source links match the published accounts and the Bay County text counts m
   assert.ok(note.includes(bay[7] + ' texts to 911 and ' + bay[8] + ' texts from 911'));
   assert.ok(note.includes('href="/911/michigan-calls/#breakdown"'));
   assert.ok(read('911/michigan-calls/index.html').includes('id="breakdown"'));
+});
+
+test('the civic profile and reporting link to the same publishers in the page and its metadata', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const person = nodes.find(n => n['@type'] === 'Person');
+  const section = html.split('id="coverage"')[1].split('<h2')[0];
+  const links = [...section.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(links[0], 'https://www.saveourshoreline.org/christopherizworski');
+  assert.equal(new Set(links).size, links.length);
+  const stories = person.subjectOf.filter(n => n['@type'] === 'NewsArticle').map(n => n.url);
+  assert.deepEqual(links.slice(1), stories);
+  const early = section.split('<h3>')[0];
+  assert.ok(early.includes('911-directors-9213809.php'));
+  assert.doesNotMatch(early, /new-director\.html|cold-air-funnel/);
+  for (const u of links) assert.ok(!person.sameAs.includes(u), u);
+  for (const suffix of ['911-directors-9213809.php', 'bay_midland_and_tuscola_county.html',
+      'cold-air-funnel/', 'flood_waters_causing_road_clos.html', 'in-grand-traverse-county']) {
+    assert.ok(stories.some(u => u.endsWith(suffix)), suffix);
+  }
+  assert.doesNotMatch(html, /www\.wsgw\.com|radio\.wcmu\.org|bridgemi\.com\/michigan-government\//);
 });
