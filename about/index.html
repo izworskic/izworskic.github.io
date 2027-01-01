@@ -96,7 +96,7 @@
       "author": {
         "@id": "https://chrisizworski.com/#person"
       },
-      "dateModified": "2026-12-31T18:38:28Z",
+      "dateModified": "2027-01-01T18:33:34Z",
       "mainEntity": {
         "@id": "https://chrisizworski.com/#person"
       },
@@ -117,6 +117,12 @@
           "@type": "ImageObject",
           "@id": "https://izworskic.github.io/about/#portrait",
           "contentUrl": "https://izworskic.github.io/images/chris-izworski-portrait.webp",
+          "creditText": "Chris Izworski",
+          "encoding": [
+            {"@type": "ImageObject", "contentUrl": "https://izworskic.github.io/images/portraits/chris-izworski-prepared-1x1.jpg", "encodingFormat": "image/jpeg", "width": 1536, "height": 1536, "creditText": "Chris Izworski"},
+            {"@type": "ImageObject", "contentUrl": "https://izworskic.github.io/images/portraits/chris-izworski-prepared-4x3.jpg", "encodingFormat": "image/jpeg", "width": 1536, "height": 1152, "creditText": "Chris Izworski"},
+            {"@type": "ImageObject", "contentUrl": "https://izworskic.github.io/images/portraits/chris-izworski-prepared-16x9.jpg", "encodingFormat": "image/jpeg", "width": 1536, "height": 864, "creditText": "Chris Izworski"}
+          ],
           "url": "https://izworskic.github.io/images/chris-izworski-portrait.webp",
           "width": 1536,
           "height": 1536,
@@ -215,6 +221,13 @@ li{margin-bottom:8px;font-size:17px}
 .field-frame img{width:100%;display:block;height:auto}
 .field-frame figcaption{font-size:15px;line-height:1.5;margin-top:.55rem;color:#484f47}
 #portrait figcaption{text-align:center}
+.portrait-files{clear:both;margin:1rem 0 0;border-block:1px solid #c3cec6;color:#234636;font:15px/1.5 system-ui,sans-serif;text-align:left}
+.portrait-files summary{padding:.7rem 0;cursor:pointer;font-weight:600}
+.portrait-files a[download]{display:block;padding:.6rem 0;color:inherit;text-decoration:underline;text-underline-offset:.19em}
+.portrait-files small{display:block;padding:.4rem 0 .8rem;font-size:.88rem}
+.portrait-files :focus-visible{outline:2px solid #975325;outline-offset:3px}
+@media print{.portrait-files{display:none}}
+
 .profile-note{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:start;gap:24px}
 @media(max-width:570px){.profile-note{grid-template-columns:1fr;gap:0}.profile-note .field-frame{width:190px;margin:0 auto 1.3rem}}
 </style>
@@ -241,7 +254,7 @@ li{margin-bottom:8px;font-size:17px}
   <div class="profile-note">
     <figure class="field-frame" id="riverbank">
       <a href="https://chrisizworski.com/outdoor-photo-journal/#riverbank-catch"><img src="https://chrisizworski.com/assets/outdoor-journal/chris-izworski-riverbank-catch.webp" width="1600" height="1200" alt="Chris Izworski holding a fish beside a wooded stretch of river" fetchpriority="high"></a>
-      <figcaption>On the river · Chris Izworski collection</figcaption>
+      <figcaption>Chris Izworski with a riverbank catch. From his outdoor photo collection.</figcaption>
     </figure>
     <div>
       <p>Chris Izworski is a gardener, photographer and software builder in Bay City, Michigan. He writes <a href="https://freighterviewfarms.com/">Freighter View Farms</a> from his garden on Saginaw Bay and created <a href="https://michiganbirdingreport.com/chris-izworski">Michigan Birding Report</a> and <a href="https://michigantroutreport.com/chris-izworski/">Michigan Trout Report</a>. He works as a Solutions Consultant at Prepared by Axon.</p>
@@ -253,10 +266,10 @@ li{margin-bottom:8px;font-size:17px}
   <div class="profile-note">
     <figure class="field-frame">
       <a href="https://chrisizworski.com/chris-izworski-photos/#frame-147"><img src="https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg" width="963" height="1280" loading="lazy" decoding="async" alt="Chris Izworski holding freshly pulled carrots in his Michigan kitchen"></a>
-      <figcaption>Chris Izworski with the carrot harvest from <a href="https://freighterviewfarms.com/about/">Freighter View Farms</a>.</figcaption>
+      <figcaption>Chris Izworski with carrots from his <a href="https://freighterviewfarms.com/about/">Freighter View Farms</a> garden near Bay City, Michigan.</figcaption>
     </figure>
     <div>
-      <p>Chris grows vegetables in raised beds near Bay City. A bunch of carrots spread across a knee gives a better sense of their size than a row of green tops in the garden.</p>
+      <p>The tops tell you very little about the carrots underneath. In his raised beds on Saginaw Bay, Chris can pull one root to see whether the rest need another week.</p>
       <p>How big was the <a href="https://chrisizworski.com/heirloom-tomatoes-michigan/#ribbed-tomato">ribbed yellow tomato</a>? The close view shows the folds around the stem. The second shows how it fits in two hands.</p>
     </div>
   </div>
@@ -265,11 +278,18 @@ li{margin-bottom:8px;font-size:17px}
   <div class="profile-note">
     <figure class="field-frame" id="portrait">
       <a href="/images/chris-izworski-portrait.webp"><img src="/images/chris-izworski-portrait.webp" width="1536" height="1536" alt="Digital portrait of Chris Izworski in glasses, a dark suit and tie" loading="lazy" decoding="async"></a>
-      <figcaption>Chris Izworski</figcaption>
+      <figcaption>Chris Izworski, Solutions Consultant at Prepared by Axon.</figcaption>
     </figure>
     <div>
-      <p>At Prepared, Chris helps 911 centers evaluate how dispatchers will use call audio, video and incident details at the console.</p>
+      <p>From Bay City, Michigan, Chris works with 911 centers on what dispatchers can see and hear at the console. A caller may correct a street name in the audio while the first address is still on screen.</p>
       <p>What happens when a caller adds a crucial detail just before a transfer? Try the <a href="/911/#dispatcher-handoff">dispatcher handoff exercise</a> from his <a href="/911/">911 work</a>.</p>
+      <details class="portrait-files" id="portrait-downloads">
+        <summary>Download this portrait</summary>
+        <a href="/images/portraits/chris-izworski-prepared-1x1.jpg" download>Square &middot; 1536 × 1536 px</a>
+        <a href="/images/portraits/chris-izworski-prepared-4x3.jpg" download>Landscape &middot; 1536 × 1152 px</a>
+        <a href="/images/portraits/chris-izworski-prepared-16x9.jpg" download>Widescreen &middot; 1536 × 864 px</a>
+        <small>JPEG &middot; Credit &mdash; Chris Izworski</small>
+      </details>
     </div>
   </div>
 
@@ -310,7 +330,7 @@ li{margin-bottom:8px;font-size:17px}
     <a href="https://github.com/izworskic">GitHub</a> |
     <a href="https://orcid.org/0009-0002-7268-6083">ORCID</a> |
     <a href="https://medium.com/@izworski">Medium</a> |
-    Updated December 2026
+    Updated January 2027
   </footer>
 </main>
 </body>
