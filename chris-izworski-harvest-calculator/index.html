@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<title>Garden Harvest Calculator | Chris Izworski</title>
+<meta name="description" content="Add pickings in pounds and ounces, compare a garden harvest with your estimate and save a CSV. Try Chris Izworski’s 20-pound Monte Gusto bean harvest.">
+<meta name="author" content="Chris Izworski">
+<link rel="canonical" href="https://izworskic.github.io/chris-izworski-harvest-calculator/">
+<link rel="author" href="https://chrisizworski.com/chris-izworski/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:image" content="https://chrisizworski.com/assets/garden/chris-izworski-monte-gusto-pole-beans-2026.webp">
+<meta property="og:image:width" content="1157">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="Yellow Monte Gusto beans on a green and white kitchen towel. Photograph by Chris Izworski.">
+<meta name="twitter:image:alt" content="Yellow Monte Gusto beans on a green and white kitchen towel. Photograph by Chris Izworski.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"Person","@id":"https://chrisizworski.com/#person","name":"Chris Izworski","url":"https://chrisizworski.com/chris-izworski/"},
+  {"@type":"WebApplication","@id":"https://izworskic.github.io/chris-izworski-harvest-calculator/#calculator","url":"https://izworskic.github.io/chris-izworski-harvest-calculator/","name":"Garden Harvest Calculator","description":"Total the weight of one crop and compare it with a season estimate. Save dated pickings to a CSV file.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript for entry and export","author":{"@id":"https://chrisizworski.com/#person"},"dateModified":"2027-01-01T19:45:37Z","image":{"@id":"https://izworskic.github.io/chris-izworski-harvest-calculator/#beans"},"isBasedOn":"https://freighterviewfarms.com/2026/08/14/monte-gusto-pole-beans-pounds-per-square-foot/"},
+  {"@type":"ImageObject","@id":"https://izworskic.github.io/chris-izworski-harvest-calculator/#beans","contentUrl":"https://chrisizworski.com/assets/garden/chris-izworski-monte-gusto-pole-beans-2026.webp","url":"https://chrisizworski.com/chris-izworski-photos/#frame-165","caption":"Yellow Monte Gusto beans on a green and white kitchen towel.","width":1157,"height":1536,"creator":{"@id":"https://chrisizworski.com/#person"},"creditText":"Chris Izworski"}
+]}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#183d31;--leaf:#245743;--paper:#faf9f2;--line:#ced8cd;--honey:#f5d35e;--muted:#465e57}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+a{color:var(--leaf);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#8a3f1e}
+nav{border-bottom:1px solid var(--line)}
+nav div,main,footer{max-width:1000px;margin:auto;padding:0 28px}
+nav div{display:flex;gap:1.3rem;flex-wrap:wrap;align-items:center;padding-block:17px;font-size:.93rem}
+nav a:first-child{text-decoration:none;margin-right:auto;font-weight:760;letter-spacing:-.025em}
+nav a:last-child{font-size:.89rem}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.06;font-weight:normal;letter-spacing:-.035em}
+h1{font-size:clamp(2.35rem,5vw,4.1rem);max-width:680px;margin:.6rem 0 1rem}
+h1 span{display:block;font:600 1.02rem/1.5 system-ui,sans-serif;letter-spacing:0;margin-top:12px}
+h2{font-size:1.8rem;letter-spacing:-.02em;margin-bottom:.8rem}
+.eyebrow,legend,.sum-label{font:bold .75rem/1.45 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#82431d}
+.lead{display:grid;grid-template-columns:1fr 165px;gap:40px;align-items:center;padding:31px 0 24px}
+.lead p:last-child{font:1.19rem/1.53 Georgia,serif;max-width:620px}
+figure img{display:block;width:100%;height:auto;border-radius:5px}
+figcaption,.hint,footer{font-size:.88rem;color:var(--muted)}
+figcaption{font-size:.78rem;margin-top:.4rem}
+.result{padding:21px 26px;display:grid;gap:12px;grid-template-columns:minmax(135px,1fr) 1.45fr;align-items:center;background:var(--ink);color:white;border-radius:10px 10px 0 0;overflow-wrap:anywhere}
+#total{display:block;font:normal clamp(2.2rem,5vw,3.3rem)/1.15 Georgia,serif;color:var(--honey);margin-top:.1em}
+#comparison{font-weight:600;font-size:1.15rem}
+#density{color:#fff3bd}
+.ledger{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:22px 26px 18px;background:white}
+.controls,.actions,.grid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls{margin-bottom:16px;justify-content:space-between}
+.controls p{flex:1 1 260px}
+button,input{font:inherit;color:inherit;border-radius:6px;min-height:44px}
+button{font-weight:640;cursor:pointer;border:1px solid #91a69a;background:#fff;padding:8px 14px}
+button:hover{background:#f2f7f2}
+button:disabled{opacity:.5;cursor:default}
+.solid{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.solid:hover{background:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bd590b;outline-offset:3px}
+input{display:block;border:1px solid #8da49a;background:#fcfdf9;padding:8px 10px;width:100%;min-width:0;font-weight:500;margin-top:5px;font-size:16px}
+label{font-weight:650;font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.hint{margin:8px 0 15px}
+fieldset{margin:16px 0;min-width:0;padding:6px 0 0;border:none;border-top:1px solid var(--line)}
+legend{padding:0 10px 2px 0;color:var(--muted)}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+.actions{margin:19px 0 6px}
+.actions button:first-child{margin-right:auto}
+.link{border:0;text-decoration:underline;text-underline-offset:3px;color:#465e57;font-size:.9rem;padding:6px}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:42px;padding:32px 0}
+aside p{margin:0 0 .85rem}
+footer{border-top:1px solid var(--line);padding-block:22px 42px}
+[hidden]{display:none!important}
+@media(max-width:680px){
+  nav div,main,footer{padding-inline:16px}nav div{gap:12px;font-size:.83rem}
+  nav a:last-child{font-size:.82rem}
+  .lead{grid-template-columns:1fr 80px;gap:3px 14px;padding:20px 0 18px}
+  .lead>div{display:contents}
+  .lead h1,.lead .eyebrow{grid-column:1/-1}
+  .lead figure{grid-column:2;grid-row:3}
+  .lead figcaption{font-size:.72rem;line-height:1.22}
+  .lead p:last-child{align-self:start}
+  h1{margin:.4rem 0 .5rem;font-size:2.24rem}
+  h1 span{font-size:.94rem;margin-top:7px}
+  .lead p:last-child{font-size:1.07rem;line-height:1.4}
+  .result{padding:16px;grid-template-columns:minmax(106px,1fr) 1.2fr}
+  #comparison{font-size:1rem}
+  .ledger{padding:15px}
+  .controls{gap:6px}
+  .controls p{font-size:.92rem}
+  .grid,.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row label:first-child{grid-column:1;grid-row:2}
+  .row button{grid-column:2;grid-row:2}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions button:first-child{margin:0}
+  button{padding:7px 9px;font-size:.91rem}
+  aside{display:block;padding:24px 0 8px}
+  aside section+section{margin-top:26px}
+}
+@media print{nav,button,.controls,.actions,figure,.hint,footer{display:none!important}body{background:#fff}.lead,.result,aside{display:block;padding:10px 0}.result,#total,#density{color:#111;background:#fff}fieldset,.result{break-inside:avoid}.ledger{padding:0;border:0}input{border:0;padding:0;min-height:20px}}
+</style>
+<script defer src="harvest.js"></script>
+<meta property="og:title" content="Garden Harvest Calculator | Chris Izworski">
+<meta property="og:description" content="Add pickings in pounds and ounces, compare a garden harvest with your estimate and save a CSV. Try Chris Izworski’s 20-pound Monte Gusto bean harvest.">
+<meta property="og:url" content="https://izworskic.github.io/chris-izworski-harvest-calculator/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Garden Harvest Calculator | Chris Izworski">
+<meta name="twitter:description" content="Add pickings in pounds and ounces, compare a garden harvest with your estimate and save a CSV. Try Chris Izworski’s 20-pound Monte Gusto bean harvest.">
+<meta name="twitter:image" content="https://chrisizworski.com/assets/garden/chris-izworski-monte-gusto-pole-beans-2026.webp">
+</head>
+<body>
+<nav aria-label="Main"><div><a href="https://chrisizworski.com/">Chris Izworski</a><a href="https://izworskic.github.io/writing/">Writing</a><a href="https://izworskic.github.io/">Projects</a></div></nav>
+<main>
+<section class="lead">
+<div>
+<p class="eyebrow">Freighter View Farms / Bay City, Michigan</p>
+<h1>Garden harvest calculator <span>with Chris Izworski</span></h1>
+<p>In August I figured I’d get 16 pounds of yellow beans. By the last picking I had 20. Try those numbers, then add up your own harvest one picking at a time.</p>
+</div>
+<figure><a href="https://chrisizworski.com/chris-izworski-photos/#frame-165"><img width="1157" height="1536" src="https://chrisizworski.com/assets/garden/chris-izworski-monte-gusto-pole-beans-2026.webp" alt="Yellow Monte Gusto beans on a green and white kitchen towel."></a><figcaption>One July picking. Photograph by Chris Izworski.</figcaption></figure>
+</section>
+<noscript><p>Turn on JavaScript to enter weights or save a CSV. The example and calculation below work on paper too.</p></noscript>
+<form id="harvest" hidden>
+<div class="result" role="status" aria-live="polite" aria-atomic="true">
+<div><span class="sum-label">Total harvest</span><strong id="total"></strong></div>
+<div><p id="comparison"></p><p id="density"></p></div>
+</div>
+<div class="ledger">
+<div class="controls"><p>Use a season total or separate pickings. Counting both would double the weight.</p><button type="button" id="reset" class="solid">Start my harvest</button></div>
+<div class="grid">
+<label>Estimate (lb)<input type="text" inputmode="decimal" id="estimate" placeholder="Optional"></label>
+<label>Bed area (sq ft)<input type="text" inputmode="decimal" id="area" placeholder="Optional" aria-describedby="area-note"></label>
+</div>
+<p class="hint" id="area-note">For yield per square foot, enter the space the crop occupied. Trellis width alone can’t give you that area.</p>
+<div id="pickings"></div>
+<template id="entry"><fieldset><legend>Entry</legend><div class="row">
+<label>Date (optional)<input type="date" name="date"></label>
+<label>Pounds<input inputmode="decimal" name="lb" type="text" placeholder="lb"></label>
+<label>Ounces<input inputmode="decimal" name="oz" type="text" placeholder="0 to 15.99"></label>
+<button type="button" class="link">Remove</button>
+</div></fieldset></template>
+<div class="actions"><button type="button" id="add">+ Add picking</button><button type="button" id="save" class="solid">Download CSV</button><button type="button" id="print">Print</button><button type="button" id="sample" class="link">Bean example</button></div>
+<p class="hint">Entries stay in this tab. Download the picking log before you leave or reload. Print to keep the estimate and comparison too.</p>
+</div>
+</form>
+<aside>
+<section>
+<h2>Why 25% and 20% both work</h2>
+<p>The <a href="https://freighterviewfarms.com/2026/08/14/monte-gusto-pole-beans-pounds-per-square-foot/">original garden entry</a> has both figures. I left the August estimate in place and added the final weight in December. Those 20 pounds came off one 24-inch-wide trellis over the whole season.</p>
+<p>Twenty minus sixteen gives 4 pounds. Divide 4 by the original 16 and you get 25% above the estimate. The extra four pounds make up 20% of the final harvest. Both calculations use the same beans.</p>
+</section>
+<section>
+<h2>Keep a count you can use</h2>
+<p>Weigh an empty bowl first. Use the tare button or subtract the bowl’s weight every time. A picking of 1 pound 8 ounces adds 1½ pounds to the total.</p>
+<p>What if you want enough tomatoes to make salsa on a single day? Keep the dates. Try the <a href="https://baycitygardentrials.wordpress.com/when-is-a-tomato-bed-ready-for-salsa/">salsa harvest exercise</a> or compare <a href="https://chrisizworski.com/chris-izworski-photos/#frame-165">my July photograph</a> with your own picking.</p>
+</section>
+</aside>
+</main>
+<footer>By <a href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a> in Bay City, Michigan. See the <a href="https://github.com/izworskic/izworskic.github.io/blob/main/chris-izworski-harvest-calculator/harvest.js">calculation on GitHub</a> or browse <a href="https://chrisizworski.com/">my Great Lakes tools and photographs</a>.</footer>
+</body>
+</html>
