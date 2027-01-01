@@ -57,7 +57,7 @@ test('career record and fictional handoff link to distinct, visible sections', a
   }
 });
 
-test('Dispatch service links the award, nomination, planning roster and regional proposal to their sources', async () => {
+test('Dispatch service links the award, nomination, state committee and regional proposal to their sources', async () => {
   const { readFileSync } = await import('node:fs');
   const html = readFileSync(new URL('../911/index.html', import.meta.url), 'utf8');
   const body = html.split('<body')[1];
@@ -67,13 +67,35 @@ test('Dispatch service links the award, nomination, planning roster and regional
   for (const [suffix, text] of [
     ['past-award-winners.html', '2021 director award'],
     ['2022-ecc-award-winners/', '2022 nominees for Communications Center Director of the Year'],
-    ['1-30-2025-local-emergency-planning-committee.pdf', 'January 2025 Local Emergency Planning Committee roster'],
+    ['911committee/emerging-technology', 'Michigan State 911 Committee’s Emerging Technology Subcommittee'],
     ['bay_midland_and_tuscola_county.html', 'MLive’s 2014 report']
   ]) {
     const url = page.citation.find(item => typeof item === 'string' && item.endsWith(suffix));
     assert.ok(url && body.includes('<a href="' + url + '">' + text), suffix);
   }
   assert.ok(body.includes('proposed digital system'));
+});
+
+test('The 911 page and previews keep the examples general and the Bay County and Prepared roles clear', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../911/index.html', import.meta.url), 'utf8');
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const page = graph.find(n => n['@type'] === 'WebPage');
+  const body = html.split('<body>')[1];
+  // Keep the old fragment target for incoming links. The bay and university are unrelated.
+  assert.doesNotMatch(html.replace('id="saginaw-county"', ''), /saginaw(?![- ]bay\b| valley state university\b)/i);
+  for (const key of ['description', 'og:description', 'twitter:description']) {
+    assert.ok(html.includes('="' + key + '" content="' + page.description + '"'), key);
+  }
+  for (const name of ['Chris Izworski', 'Bay County', 'Prepared']) {
+    assert.ok(page.description.includes(name) && body.includes(name), name);
+  }
+  for (const url of page.citation) {
+    assert.ok(body.includes('href="' + url.replaceAll('&', '&amp;') + '"'), url);
+  }
+  const timing = body.split('id="ten-minutes"')[1].split('</section>')[0];
+  assert.match(timing, /Fictional example · 132 calls in 2 hours/);
+  assert.doesNotMatch(timing, /county|newsletter|May 16/i);
 });
 
 test('About preserves the river, harvest and portrait images with their own sources', async () => {
@@ -365,8 +387,8 @@ test('Source links match the published accounts and the Bay County text counts m
   const { readFileSync } = await import('node:fs');
   const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
   const urls = {
-    about: ['how_911_changed_bay_countys_em_1.html'],
-    '911': ['next_bay_county_911_director_p.html', 'saginaw-county-central-dispatch-gets-new-director.html', 'Legislature.pdf#page=21'],
+    about: ['how_911_changed_bay_countys_em_1.html', 'saginaw-county-central-dispatch-gets-new-director.html'],
+    '911': ['next_bay_county_911_director_p.html', 'Legislature.pdf#page=21'],
     'saginaw-bay': ['saveourshoreline.org/board-of-directors', 'saveourshoreline.org/christopherizworski']
   };
   for (const [slug, suffixes] of Object.entries(urls)) {

@@ -1,6 +1,5 @@
 #ten-minutes{scroll-margin-top:1rem}
 #ten-minutes h3{font-size:clamp(1.42rem,4.5vw,1.8rem);line-height:1.16;margin-bottom:12px}
-#ten-minutes .reference{font:normal .875rem/1.55 system-ui;color:#49534c}
 #call-pattern{background:#f2f0e5;border-top:3px solid #1a5c3a;padding:1rem clamp(.55rem,3vw,1.4rem);margin:16px 0 20px;
  font:1rem/1.45 system-ui;color:#15382d;font-variant-numeric:tabular-nums}
 #call-pattern[hidden]{display:none}
