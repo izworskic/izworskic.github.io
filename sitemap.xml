@@ -2,17 +2,19 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://izworskic.github.io/</loc><lastmod>2027-01-01T19:45:37Z</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
     <image:image><image:loc>https://chrisizworski.com/assets/outdoor-journal/chris-izworski-backpacking-by-water.webp</image:loc></image:image></url>
-  <url><loc>https://izworskic.github.io/about/</loc><lastmod>2027-01-01T18:33:34Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  <url><loc>https://izworskic.github.io/about/</loc><lastmod>2027-01-01T23:59:00Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://chrisizworski.com/assets/outdoor-journal/chris-izworski-riverbank-catch.webp</image:loc></image:image>
     <image:image><image:loc>https://izworskic.github.io/images/chris-izworski-portrait.webp</image:loc></image:image>
-    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg</image:loc></image:image></url>
+    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg</image:loc></image:image>
+    <image:image><image:loc>https://chrisizworski.com/assets/outdoor-journal/chris-izworski-mountain-lake-landing.webp</image:loc></image:image></url>
   <url><loc>https://izworskic.github.io/911/</loc><lastmod>2027-01-01T21:15:21Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://chrisizworski.com/assets/portraits/chris-izworski.webp</image:loc></image:image>
     <image:image><image:loc>https://izworskic.github.io/911/chris-izworski-call-outcomes.svg</image:loc></image:image></url>
   <url><loc>https://izworskic.github.io/projects/</loc><lastmod>2026-12-29T03:27:22Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://izworskic.github.io/images/freighter-in-the-last-light.jpg</image:loc></image:image></url>
-  <url><loc>https://izworskic.github.io/writing/</loc><lastmod>2027-01-01T19:45:37Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-seed-saving-garden.jpg</image:loc></image:image></url>
+  <url><loc>https://izworskic.github.io/writing/</loc><lastmod>2027-01-01T23:59:00Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-seed-saving-garden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://chrisizworski.com/assets/outdoor-journal/chris-izworski-lakeside-catch.webp</image:loc></image:image></url>
   <url><loc>https://izworskic.github.io/saginaw-bay/</loc><lastmod>2027-01-01T21:15:21Z</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-garden-photograph-bay-city-michigan.jpg</image:loc></image:image>
     <image:image><image:loc>https://chrisizworski.com/assets/garden/chris-izworski-seed-saving-garden.jpg</image:loc></image:image></url>
