@@ -116,11 +116,15 @@ test('About preserves the river, harvest and portrait images with their own sour
   assert.ok(html.includes('property="og:image" content="' + photo.contentUrl + '"'));
   assert.ok(html.includes('name="twitter:image" content="' + photo.contentUrl + '"'));
   const images = [...html.matchAll(/<img src="([^"]+)"[^>]*>/g)];
-  assert.equal(images.length, 3);
-  for (const [idx, image] of [photo, garden, portrait].entries()) {
+  const shore = page.image.find(n => n.contentUrl?.endsWith('mountain-lake-landing.webp'));
+  assert.equal(shore.about['@id'], 'https://chrisizworski.com/#person');
+  assert.equal(shore.creator, undefined);
+  assert.equal(new Set([photo, garden, shore, portrait].map(i => i.contentUrl)).size, 4);
+  assert.equal(images.length, 4);
+  for (const [idx, image] of [photo, garden, shore, portrait].entries()) {
     const [tag, src] = images[idx];
     assert.equal(new URL(src, page.url).href, image.contentUrl);
-    assert.ok(tag.includes('alt="' + image.caption + '"'));
+    assert.ok(tag.includes('alt="' + (image === shore ? shore.name : image.caption) + '"'));
     assert.ok(tag.includes('width="' + image.width + '" height="' + image.height + '"'));
     assert.ok(entry.includes('<image:loc>' + image.contentUrl + '</image:loc>'));
   }
